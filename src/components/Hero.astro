@@ -1,71 +1,72 @@
 ---
 import { profile } from '../data/profile';
 
-const facts = [profile.role, profile.roleDetail, profile.city];
+// Póster de respaldo: la misma ventana en cuatro capas, para antes de que cargue WebGL o sin él.
+const layers = [
+  { y: 296, top: '#ddd3c0', side: '#c8bca4', edge: '#b9ad95' },
+  { y: 230, top: '#e9e2d4', side: '#d2c8b3', edge: '#c3b9a3' },
+  { y: 164, top: '#f1ebdf', side: '#ddd3c0', edge: '#cdc3ae' },
+  { y: 98, top: '#fbf8f2', side: '#e0d6c3', edge: '#d0c6b2' },
+];
 ---
 
-<section class="hero on-tape" id="inicio" data-hero>
+<section class="hero" id="inicio" data-hero>
   <div class="hero__inner">
     <div class="hero__copy">
-      <div class="hero__table">
-        <h1 class="hero__name" aria-label={profile.name}>
-          {
-            profile.nameLines.map((w, i) => (
-              <span class="line" aria-hidden="true">
-                <span class="line__in" style={`--i:${i}`}>
-                  {w}
-                </span>
+      <h1 class="hero__name" aria-label={profile.name}>
+        {
+          profile.nameLines.map((w, i) => (
+            <span class="line" aria-hidden="true">
+              <span class="line__in" style={`--i:${i}`}>
+                {w}
               </span>
-            ))
-          }
-        </h1>
-        <ul class="hero__facts">
-          {
-            facts.map((f, i) => (
-              <li>
-                <span class="line__in" style={`--i:${i + 3}`}>
-                  {f}
-                </span>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
+            </span>
+          ))
+        }
+      </h1>
+      <p class="hero__role">
+        <span class="line__in" style="--i:2">
+          {profile.role}<span class="hero__plus"> · </span><span class="hero__stack">{profile.roleDetail}</span>
+        </span>
+      </p>
+      <p class="hero__city">
+        <span class="line__in data" style="--i:3">{profile.city}</span>
+      </p>
 
-      <div class="hero__actions" data-reveal style="--i:6">
-        <p class="status data">
+      <div class="hero__actions" data-reveal style="--i:5">
+        <p class="status">
           <span class="status__dot" aria-hidden="true"></span>
           {profile.availability}
         </p>
         <div class="hero__buttons">
-          <a class="tape-btn" href="#casos">
+          <a class="btn" href="#casos">
             <span>Ver casos</span>
-            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square">
-              <path d="M12 4v15M5 13l7 7 7-7"></path>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
             </svg>
           </a>
-          <a class="text-link" href="#contacto">Escríbeme</a>
+          <a class="btn btn--ghost" href="#contacto">Escríbeme</a>
         </div>
       </div>
     </div>
 
-    <div class="hero__box" data-box="hero" data-fold="1" data-close="1" data-seal="1" data-ry="-32" data-size="1.08">
-      <svg class="box-poster" viewBox="0 0 400 360" role="img" aria-label="Caja de cartón con la etiqueta de Luis Lezcano Tirado">
-        <ellipse cx="200" cy="318" rx="150" ry="22" fill="#111" opacity=".25"></ellipse>
-        <polygon points="200,60 340,120 340,260 200,320 60,260 60,120" fill="#ebe9df" stroke="#111" stroke-width="3" stroke-linejoin="round"></polygon>
-        <polygon points="200,60 340,120 200,180 60,120" fill="#f6f4ec" stroke="#111" stroke-width="3" stroke-linejoin="round"></polygon>
-        <polygon points="200,180 340,120 340,260 200,320" fill="#d9d6c9" stroke="#111" stroke-width="3" stroke-linejoin="round"></polygon>
-        <polygon points="190,76 238,97 108,153 60,132" fill="#2f5bff" opacity=".92"></polygon>
-        <polygon points="226,222 318,183 318,242 226,281" fill="#fbfaf5" stroke="#111" stroke-width="2"></polygon>
-        <g fill="#111">
-          <rect x="236" y="196" width="46" height="5"></rect>
-          <rect x="236" y="208" width="68" height="5"></rect>
-          <rect x="236" y="244" width="3" height="22"></rect>
-          <rect x="243" y="244" width="6" height="22"></rect>
-          <rect x="253" y="244" width="2" height="22"></rect>
-          <rect x="259" y="244" width="5" height="22"></rect>
-          <rect x="268" y="244" width="3" height="22"></rect>
-          <rect x="275" y="244" width="7" height="22"></rect>
+    <div class="hero__stage" data-stage="hero" data-spread="0.38" data-ry="-34" data-rx="0" data-size="1.25" data-screen="hero">
+      <svg class="stage-poster" viewBox="0 0 480 400" role="img" aria-label="Ventana de navegador separada en cuatro capas: estructura, estilos, componentes y pantalla">
+        <ellipse cx="240" cy="372" rx="168" ry="15" fill="#1d1a16" opacity=".1"></ellipse>
+        {
+          layers.map((l) => (
+            <g stroke-linejoin="round">
+              <path d={`M90 ${l.y} L240 ${l.y + 56} L240 ${l.y + 69} L90 ${l.y + 13} Z`} fill={l.side} stroke={l.side} stroke-width="3"></path>
+              <path d={`M390 ${l.y} L240 ${l.y + 56} L240 ${l.y + 69} L390 ${l.y + 13} Z`} fill={l.edge} stroke={l.edge} stroke-width="3"></path>
+              <path d={`M240 ${l.y - 56} L390 ${l.y} L240 ${l.y + 56} L90 ${l.y} Z`} fill={l.top} stroke={l.top} stroke-width="10"></path>
+            </g>
+          ))
+        }
+        <g stroke-linejoin="round" stroke-linecap="round">
+          <path d="M240 60 L318 90 L240 120 L162 90 Z" fill="none" stroke="#c8532b" stroke-width="3" opacity=".9"></path>
+          <path d="M214 92 L254 76" stroke="#1d1a16" stroke-width="4" opacity=".75"></path>
+          <path d="M214 104 L276 80" stroke="#1d1a16" stroke-width="3" opacity=".3"></path>
+          <circle cx="302" cy="96" r="6" fill="#c8532b"></circle>
         </g>
       </svg>
     </div>
@@ -76,10 +77,10 @@ const facts = [profile.role, profile.roleDetail, profile.city];
   .hero {
     position: relative;
     min-height: 100svh;
-    padding: 6.5rem var(--gutter) 2.5rem;
+    padding: 6.5rem var(--gutter) 3.5rem;
     display: grid;
     align-items: center;
-    background: var(--tape);
+    background: var(--bg);
   }
   .hero__inner {
     width: 100%;
@@ -92,49 +93,44 @@ const facts = [profile.role, profile.roleDetail, profile.city];
   }
   .hero__copy {
     display: grid;
-    gap: 2.2rem;
+    gap: 0.9rem;
+    justify-items: start;
   }
 
-  .hero__table {
-    --row: calc(var(--step-4) * 0.92);
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 1.6rem;
-    border-top: 4px solid var(--ink);
-    background-image: repeating-linear-gradient(
-      to bottom,
-      transparent 0 calc(var(--row) - 4px),
-      var(--ink) calc(var(--row) - 4px) var(--row)
-    );
-  }
   .hero__name {
     font-size: var(--step-4);
-    line-height: 0.92;
-    letter-spacing: -0.005em;
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    font-weight: 800;
   }
   .line {
     display: block;
-    height: var(--row);
     overflow: hidden;
+    padding-bottom: 0.1em;
+    margin-bottom: -0.1em;
   }
   .line__in {
     display: block;
     transform: translateY(0);
   }
-  .hero__facts {
-    display: grid;
-    grid-auto-rows: var(--row);
-  }
-  .hero__facts li {
-    display: flex;
-    align-items: center;
+  .hero__role {
+    margin-top: 0.8rem;
     overflow: hidden;
-    font-family: var(--font-display), sans-serif;
-    font-weight: 800;
-    text-transform: uppercase;
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-weight: 600;
     font-size: var(--step-1);
-    line-height: 1;
-    letter-spacing: 0.01em;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .hero__plus {
+    color: var(--accent-strong);
+  }
+  .hero__stack {
+    white-space: nowrap;
+  }
+  .hero__city {
+    overflow: hidden;
+    color: var(--ink-soft);
   }
 
   :global(.js) .hero:not(.is-in) .line__in {
@@ -142,110 +138,65 @@ const facts = [profile.role, profile.roleDetail, profile.city];
   }
   :global(.js) .line__in {
     transition: transform 760ms var(--ease-out);
-    transition-delay: calc(var(--i, 0) * 70ms);
+    transition-delay: calc(var(--i, 0) * 80ms);
   }
 
   .hero__actions {
     display: grid;
-    gap: 1.2rem;
+    gap: 1.4rem;
+    margin-top: 1.4rem;
+    justify-items: start;
   }
   .status {
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
-    width: fit-content;
-    padding: 0.45rem 0.8rem;
-    background: var(--board);
-    border: 2px solid var(--ink);
-    font-weight: 700;
+    padding: 0.4rem 0.95rem 0.4rem 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    line-height: 1.2;
   }
   .status__dot {
-    width: 0.7rem;
-    height: 0.7rem;
+    width: 0.6rem;
+    height: 0.6rem;
     border-radius: 50%;
-    background: var(--film);
-    animation: pulse 2.2s var(--ease-out) infinite;
+    background: var(--olive);
+    animation: pulse 2.4s var(--ease-out) infinite;
   }
   @keyframes pulse {
     0% {
-      box-shadow: 0 0 0 0 rgb(47 91 255 / 0.55);
+      box-shadow: 0 0 0 0 rgb(107 122 94 / 0.55);
     }
     70%,
     100% {
-      box-shadow: 0 0 0 0.6rem rgb(47 91 255 / 0);
+      box-shadow: 0 0 0 0.55rem rgb(107 122 94 / 0);
     }
   }
   .hero__buttons {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 1.6rem;
+    gap: 0.8rem;
   }
 
-  .tape-btn {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.9rem;
-    padding: 1rem 1.6rem 1.35rem;
-    background: var(--ink);
-    color: var(--board);
-    text-decoration: none;
-    font-family: var(--font-display), sans-serif;
-    font-weight: 900;
-    text-transform: uppercase;
-    font-size: 1.65rem;
-    line-height: 1;
-    letter-spacing: 0.02em;
-    transition:
-      transform var(--dur-press) var(--ease-out),
-      background-color var(--dur-ui) var(--ease-out),
-      color var(--dur-ui) var(--ease-out);
-  }
-  .tape-btn::after {
-    content: '';
-    position: absolute;
-    inset: auto 0 0 0;
-    height: 0.4rem;
-    background: repeating-linear-gradient(135deg, var(--tape) 0 4px, var(--ink) 4px 8px);
-  }
-  .tape-btn svg {
-    transition: transform var(--dur-ui) var(--ease-out);
-  }
-  .tape-btn:active {
-    transform: scale(0.97);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .tape-btn:hover svg {
-      transform: translateY(4px);
-    }
-    .tape-btn:hover {
-      background: var(--board);
-      color: var(--ink);
-      outline: 3px solid var(--ink);
-      outline-offset: -3px;
-    }
-  }
-  .text-link {
-    font-weight: 700;
-    font-size: 1.1rem;
-  }
-
-  /* Cartel de respaldo si no hay WebGL o antes de que cargue la escena */
-  .hero__box {
+  /* Póster de respaldo si no hay WebGL o antes de que cargue la escena */
+  .hero__stage {
     position: relative;
     justify-self: center;
     width: min(100%, 36rem);
-    aspect-ratio: 1.05;
+    aspect-ratio: 1.1;
   }
-  .box-poster {
+  .stage-poster {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     transition: opacity 500ms var(--ease-out);
   }
-  :global([data-scene='ready']) .box-poster {
+  :global([data-scene='ready']) .stage-poster {
     opacity: 0;
   }
 
@@ -256,19 +207,12 @@ const facts = [profile.role, profile.roleDetail, profile.city];
     }
     .hero__inner {
       grid-template-columns: 1fr;
-      gap: 1.2rem;
+      gap: 1rem;
     }
-    .hero__box {
+    .hero__stage {
       order: -1;
-      width: min(100%, 25rem);
-      aspect-ratio: 1.2;
-    }
-    .hero__copy {
-      gap: 1.6rem;
-    }
-    .hero__facts li {
-      font-size: 0.95rem;
-      line-height: 0.95;
+      width: min(100%, 24rem);
+      aspect-ratio: 1.15;
     }
   }
 </style>

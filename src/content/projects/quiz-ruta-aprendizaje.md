@@ -1,6 +1,5 @@
 ---
 mark: quiz
-stamp: Web app
 title: Quiz y ruta de aprendizaje
 order: 2
 year: 2025

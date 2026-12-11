@@ -1,6 +1,5 @@
 ---
 mark: neural
-stamp: App móvil
 title: MediScan
 order: 5
 year: '2023'

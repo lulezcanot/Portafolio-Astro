@@ -7,18 +7,33 @@
 }
 
 :root {
-  /* Despacho: banco de empaque de una tienda online */
-  --tape: #ff5a1f; /* cinta de embalaje */
-  --tape-deep: #e8430b;
-  --board: #f3f2ec; /* cartón troquelado / etiqueta */
-  --board-dim: #d9d7cd;
-  --ink: #111111; /* tinta térmica */
-  --ink-soft: #2a2927;
-  --film: #2f5bff; /* film de paleta: solo estados y enlaces sobre cartón */
-  --film-light: #8aa4ff; /* mismo azul para fondos de tinta */
+  /* Taller de capas: una interfaz hecha de hojas apiladas sobre un suelo cálido */
+  --bg: #f4efe6; /* suelo: crema */
+  --surface: #fbf8f2; /* hojas y tarjetas */
+  --sand: #e9e2d4; /* hojas alternas */
+  --sand-deep: #ddd3c0;
+  --ink: #1d1a16; /* texto y hojas oscuras */
+  --ink-soft: #5a5248; /* texto secundario sobre crema y arena */
+  --accent: #c8532b; /* terracota: formas y detalles sin texto encima */
+  --accent-strong: #a63f18; /* terracota con texto: botones y enlaces (5.5:1 sobre crema, 4.9:1 sobre arena) */
+  --accent-light: #e27a50; /* terracota sobre tinta */
+  --accent-wash: #f1d3c2;
+  --olive: #6b7a5e; /* estado y éxito */
+  --olive-strong: #4f5e44; /* oliva con texto */
+  --on-ink-soft: #b9afa0; /* texto secundario sobre tinta */
+  --line: rgb(29 26 22 / 0.14);
+  --line-strong: rgb(29 26 22 / 0.3);
+  --error: #a3200c;
+  --error-wash: #fbe9e3;
 
-  --on-tape: var(--ink);
-  --on-ink: var(--board);
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 30px;
+
+  --shadow-card: 0 1px 2px rgb(29 26 22 / 0.06), 0 18px 36px -22px rgb(29 26 22 / 0.4);
+  --shadow-sheet: 0 -16px 36px -20px rgb(29 26 22 / 0.3);
+  --shadow-float: 0 2px 6px rgb(29 26 22 / 0.08), 0 20px 40px -20px rgb(29 26 22 / 0.45);
 
   /* Movimiento: curvas fuertes, nada de ease-in para UI */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -33,9 +48,9 @@
   --step--1: clamp(0.78rem, 0.74rem + 0.18vw, 0.875rem);
   --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
   --step-1: clamp(1.25rem, 1.1rem + 0.7vw, 1.65rem);
-  --step-2: clamp(1.7rem, 1.3rem + 1.8vw, 2.6rem);
-  --step-3: clamp(2.6rem, 1.6rem + 4.2vw, 5rem);
-  --step-4: clamp(3rem, 1.5rem + 6.4vw, 6rem); /* tope de display */
+  --step-2: clamp(1.7rem, 1.3rem + 1.8vw, 2.5rem);
+  --step-3: clamp(2.4rem, 1.5rem + 3.8vw, 4.4rem);
+  --step-4: clamp(2.9rem, 1.4rem + 6vw, 5.6rem); /* tope de display */
 
   color-scheme: light;
 }
@@ -47,7 +62,7 @@
 }
 
 html {
-  background: var(--tape);
+  background: var(--bg);
   scroll-behavior: auto;
   -webkit-text-size-adjust: 100%;
 }
@@ -66,12 +81,12 @@ html.lenis body {
 body {
   margin: 0;
   min-height: 100svh;
-  background: var(--tape);
-  color: var(--on-tape);
+  background: var(--bg);
+  color: var(--ink);
   font-family: var(--font-body), system-ui, sans-serif;
   font-size: var(--step-0);
-  line-height: 1.55;
-  font-weight: 500;
+  line-height: 1.6;
+  font-weight: 400;
   overflow-x: clip;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -81,11 +96,10 @@ h1,
 h2,
 h3 {
   margin: 0;
-  font-family: var(--font-display), 'Arial Narrow', sans-serif;
-  font-weight: 900;
-  line-height: 0.88;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
@@ -96,8 +110,8 @@ p {
 
 a {
   color: inherit;
-  text-decoration-thickness: 0.09em;
-  text-underline-offset: 0.2em;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.22em;
 }
 
 ul,
@@ -123,42 +137,41 @@ canvas {
 
 /* Superficies del navegador que también llevan el diseño */
 ::selection {
-  background: var(--ink);
-  color: var(--tape);
+  background: var(--accent-wash);
+  color: var(--ink);
 }
-.on-ink ::selection,
-.on-board ::selection {
-  background: var(--tape);
+.on-ink ::selection {
+  background: var(--accent-light);
   color: var(--ink);
 }
 
 :focus-visible {
-  outline: 3px solid var(--ink);
+  outline: 2px solid var(--accent-strong);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 6px;
 }
 .on-ink :focus-visible {
-  outline-color: var(--tape);
+  outline-color: var(--accent-light);
 }
 
 input,
 textarea {
-  caret-color: var(--tape-deep);
+  caret-color: var(--accent-strong);
 }
 
 html {
   scrollbar-width: thin;
-  scrollbar-color: var(--ink) var(--tape);
+  scrollbar-color: var(--sand-deep) var(--bg);
 }
 ::-webkit-scrollbar {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--tape);
+  background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--ink);
-  border: 2px solid var(--tape);
+  background: var(--sand-deep);
+  border: 2px solid var(--bg);
   border-radius: 8px;
 }
 
@@ -174,25 +187,92 @@ html {
   border: 0;
 }
 
-/* Datos de etiqueta: la fuente mono solo para datos y mediciones */
+/* Datos: la fuente mono solo para códigos, medidas y etiquetas cortas */
 .data {
   font-family: var(--font-label), ui-monospace, monospace;
   font-size: var(--step--1);
-  letter-spacing: 0.02em;
+  letter-spacing: 0;
   font-variant-numeric: tabular-nums slashed-zero;
-  text-transform: uppercase;
   font-weight: 400;
 }
 
-/* Perforación de etiqueta entre secciones: el color de arriba muerde el de abajo */
-.seam::before {
-  content: '';
-  position: absolute;
-  inset: -1px 0 auto 0;
-  height: 11px;
-  z-index: 2;
-  pointer-events: none;
-  background: radial-gradient(circle at 12px 0, var(--seam) 0 8.5px, transparent 9px) 0 0 / 24px 11px repeat-x;
+/* Etiquetas de campo y de ficha: tipografía de cuerpo, la mono se queda para datos */
+.label {
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+
+/* Hojas: cada sección es una capa que se apila sobre la anterior */
+.sheet {
+  position: relative;
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
+  margin-top: calc(var(--r-xl) * -1);
+  box-shadow: var(--shadow-sheet);
+}
+
+/* Botones compartidos */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1.4rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    background-color var(--dur-ui) var(--ease-out),
+    color var(--dur-ui) var(--ease-out),
+    border-color var(--dur-ui) var(--ease-out);
+}
+.btn svg {
+  transition: transform var(--dur-ui) var(--ease-out);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn--ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    background: var(--accent-strong);
+    color: var(--surface);
+  }
+  .btn--ghost:hover {
+    background: var(--sand);
+    color: var(--ink);
+  }
+  .btn:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+/* Etiquetas cortas de tecnología */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-family: var(--font-label), ui-monospace, monospace;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  font-weight: 400;
 }
 
 /* Revelado: estado visible por defecto, la animación solo se activa con JS */
@@ -232,4 +312,9 @@ html {
   ::view-transition-new(*) {
     animation: none !important;
   }
+}
+
+/* Sin WebGL el contenido manda: los huecos de la escena se pliegan y solo queda el póster del hero */
+.no-webgl [data-stage]:not(.hero__stage) {
+  display: none;
 }

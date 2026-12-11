@@ -20,7 +20,6 @@ const projects = defineCollection({
       })
       .default({}),
     mark: z.enum(['cart', 'quiz', 'lock', 'chart', 'neural', 'atom']),
-    stamp: z.string(),
     note: z.string().optional(),
   }),
 });

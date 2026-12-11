@@ -1,6 +1,5 @@
 ---
 mark: cart
-stamp: E-commerce
 title: Tiendas VTEX IO
 order: 1
 year: 2025 – hoy

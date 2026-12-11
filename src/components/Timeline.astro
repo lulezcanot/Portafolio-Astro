@@ -2,7 +2,7 @@
 import { experience, timeline } from '../data/profile';
 ---
 
-<section class="path on-board seam" id="trayectoria">
+<section class="path sheet" id="trayectoria">
   <div class="path__inner">
     <h2 class="path__title">Trayectoria</h2>
 
@@ -46,19 +46,17 @@ import { experience, timeline } from '../data/profile';
 
 <style>
   .path {
-    --seam: var(--tape);
-    position: relative;
-    background: var(--board);
+    background: var(--sand);
     color: var(--ink);
-    padding: clamp(5rem, 10vw, 8rem) var(--gutter);
+    padding: clamp(5.5rem, 10vw, 8.5rem) var(--gutter) clamp(4.5rem, 9vw, 7rem);
   }
   .path__inner {
     max-width: 82rem;
     margin: 0 auto;
   }
   .path__title {
-    font-size: var(--step-4);
-    margin-bottom: clamp(2rem, 5vw, 4rem);
+    font-size: var(--step-3);
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
   }
   .path__grid {
     display: grid;
@@ -68,33 +66,35 @@ import { experience, timeline } from '../data/profile';
   }
 
   .work__company {
-    font-size: var(--step-2);
-    line-height: 0.95;
+    font-size: var(--step-1);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
     padding-bottom: 1rem;
-    border-bottom: 4px solid var(--ink);
+    border-bottom: 1px solid var(--line-strong);
   }
   .role {
     padding: 1.4rem 0 1.6rem;
-    border-bottom: 2px solid var(--ink);
+    border-bottom: 1px solid var(--line);
     display: grid;
     gap: 0.5rem;
   }
   .role__when {
-    font-weight: 700;
-    color: var(--film);
+    font-weight: 600;
+    color: var(--accent-strong);
   }
   .role__name {
-    font-family: var(--font-display), sans-serif;
-    font-weight: 900;
-    text-transform: uppercase;
-    font-size: var(--step-1);
-    line-height: 1;
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    font-size: var(--step-2);
+    line-height: 1.05;
   }
   .role__points {
     display: grid;
-    gap: 0.4rem;
+    gap: 0.45rem;
     margin-top: 0.4rem;
     max-width: 56ch;
+    color: var(--ink-soft);
   }
   .role__points li {
     padding-left: 1.2rem;
@@ -104,35 +104,36 @@ import { experience, timeline } from '../data/profile';
     content: '';
     position: absolute;
     left: 0;
-    top: 0.62em;
-    width: 0.6rem;
-    height: 3px;
-    background: var(--ink);
+    top: 0.7em;
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--accent);
   }
 
-  /* Seguimiento: la trayectoria como historial de un paquete */
+  /* Línea de tiempo: la raya se rellena con el scroll */
   .track {
     position: relative;
     display: grid;
-    gap: 1.8rem;
+    gap: 1.9rem;
     padding-left: 2.2rem;
   }
   .track__rail {
     position: absolute;
-    left: 0.4rem;
-    top: 0.6rem;
-    bottom: 0.6rem;
-    width: 4px;
-    background: repeating-linear-gradient(to bottom, var(--ink) 0 6px, transparent 6px 12px);
-    opacity: 0.35;
+    left: 0.45rem;
+    top: 0.7rem;
+    bottom: 0.7rem;
+    width: 2px;
+    background: var(--line-strong);
+    border-radius: 2px;
   }
   .track__fill {
     position: absolute;
     inset: 0;
-    background: var(--ink);
+    background: var(--accent-strong);
+    border-radius: inherit;
     transform-origin: top;
     transform: scaleY(var(--fill, 1));
-    opacity: 1;
   }
   .stop {
     position: relative;
@@ -140,35 +141,38 @@ import { experience, timeline } from '../data/profile';
   .stop__dot {
     position: absolute;
     left: -2.2rem;
-    top: 0.35rem;
-    width: 1.1rem;
-    height: 1.1rem;
-    background: var(--board);
-    border: 4px solid var(--ink);
+    top: 0.3rem;
+    width: 0.95rem;
+    height: 0.95rem;
+    border-radius: 50%;
+    background: var(--sand);
+    border: 2px solid var(--ink);
   }
   .stop--now .stop__dot {
-    background: var(--tape);
+    background: var(--accent);
+    border-color: var(--accent-strong);
     animation: ping 2.4s var(--ease-out) infinite;
   }
   @keyframes ping {
     0% {
-      box-shadow: 0 0 0 0 rgb(255 90 31 / 0.6);
+      box-shadow: 0 0 0 0 rgb(200 83 43 / 0.5);
     }
     70%,
     100% {
-      box-shadow: 0 0 0 0.9rem rgb(255 90 31 / 0);
+      box-shadow: 0 0 0 0.8rem rgb(200 83 43 / 0);
     }
   }
   .stop__year {
-    font-family: var(--font-display), sans-serif;
-    font-weight: 900;
-    font-size: var(--step-2);
-    line-height: 0.95;
-    text-transform: uppercase;
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    font-size: var(--step-1);
+    line-height: 1.05;
   }
   .stop__text {
     max-width: 40ch;
     margin-top: 0.25rem;
+    color: var(--ink-soft);
   }
 
   @media (max-width: 900px) {

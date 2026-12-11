@@ -2,7 +2,7 @@
 import { marquee, skills } from '../data/profile';
 ---
 
-<section class="stack on-ink seam" id="stack" aria-labelledby="stack-title">
+<section class="stack sheet on-ink" id="stack" aria-labelledby="stack-title">
   <div class="marquee" aria-hidden="true">
     <div class="marquee__track">
       {
@@ -29,7 +29,7 @@ import { marquee, skills } from '../data/profile';
             <h3 class="group__name">{g.group}</h3>
             <ul class="group__items">
               {g.items.map((s) => (
-                <li class="data">{s}</li>
+                <li class="chip">{s}</li>
               ))}
             </ul>
           </li>
@@ -41,23 +41,21 @@ import { marquee, skills } from '../data/profile';
 
 <style>
   .stack {
-    --seam: var(--board);
-    position: relative;
     background: var(--ink);
-    color: var(--board);
-    padding-block: clamp(3rem, 6vw, 5rem) clamp(4rem, 8vw, 6.5rem);
+    color: var(--bg);
+    padding-block: clamp(5rem, 8vw, 6.5rem) clamp(5rem, 9vw, 7rem);
     overflow: hidden;
   }
   .marquee {
-    border-block: 4px solid var(--tape);
-    padding-block: 1rem;
+    border-block: 1px solid rgb(244 239 230 / 0.16);
+    padding-block: 1.1rem;
     overflow: hidden;
-    color: var(--tape);
+    color: var(--on-ink-soft);
   }
   .marquee__track {
     display: flex;
     width: max-content;
-    animation: slide 38s linear infinite;
+    animation: slide 40s linear infinite;
   }
   .marquee__row {
     display: flex;
@@ -67,19 +65,19 @@ import { marquee, skills } from '../data/profile';
   .marquee__row li {
     display: flex;
     align-items: center;
-    font-family: var(--font-display), sans-serif;
-    font-weight: 900;
-    text-transform: uppercase;
-    font-size: var(--step-4);
-    line-height: 1;
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    font-size: var(--step-3);
+    line-height: 1.1;
     white-space: nowrap;
   }
   .marquee__sep {
-    width: 0.9rem;
-    height: 0.9rem;
+    width: 0.7rem;
+    height: 0.7rem;
     margin-inline: clamp(1.4rem, 3vw, 2.6rem);
-    background: var(--board);
-    transform: rotate(45deg);
+    background: var(--accent);
+    border-radius: 50%;
   }
   @keyframes slide {
     to {
@@ -98,13 +96,12 @@ import { marquee, skills } from '../data/profile';
   }
 
   .stack__inner {
-    max-width: 82rem;
-    margin: clamp(2.5rem, 5vw, 4rem) auto 0;
-    padding-inline: var(--gutter);
+    width: min(calc(100% - 2 * var(--gutter)), 82rem);
+    margin: clamp(3rem, 6vw, 4.5rem) auto 0;
   }
   .stack__title {
     font-size: var(--step-3);
-    margin-bottom: clamp(1.6rem, 3vw, 2.4rem);
+    margin-bottom: clamp(1.8rem, 3vw, 2.6rem);
   }
   .groups {
     display: grid;
@@ -112,23 +109,24 @@ import { marquee, skills } from '../data/profile';
     gap: 2.4rem 2rem;
   }
   .group {
-    border-top: 3px solid var(--board);
-    padding-top: 0.9rem;
+    border-top: 1px solid rgb(244 239 230 / 0.22);
+    padding-top: 1rem;
   }
   .group__name {
-    font-size: var(--step-1);
-    line-height: 1;
+    font-size: var(--step-0);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
     margin-bottom: 0.9rem;
+    color: var(--accent-light);
   }
   .group__items {
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
   }
-  .group__items li {
-    padding: 0.2rem 0.55rem;
-    border: 2px solid var(--board);
-    font-weight: 700;
+  .group__items .chip {
+    border-color: rgb(244 239 230 / 0.28);
   }
 
   @media (max-width: 900px) {

@@ -13,7 +13,7 @@ const KINDS: Record<string, string> = {
 // Límite sencillo en el navegador: 3 envíos cada 10 minutos.
 const WINDOW = 10 * 60 * 1000;
 const MAX_HITS = 3;
-const STORE = 'despacho:envios';
+const STORE = 'portafolio:envios';
 
 type Field = 'name' | 'email' | 'message';
 const MESSAGES: Record<Field, string> = {
@@ -44,14 +44,14 @@ export function initContact() {
   const button = form.querySelector<HTMLButtonElement>('[data-submit]')!;
   const label = form.querySelector<HTMLElement>('[data-submit-label]')!;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const idle = label.textContent ?? 'Despachar mensaje';
+  const idle = label.textContent ?? 'Enviar mensaje';
   let busy = false;
   let sent = false;
 
   const print = (text: string, tone: 'info' | 'ok' | 'error' = 'info') => {
     const p = document.createElement('p');
     p.dataset.tone = tone;
-    p.textContent = `› ${text}`;
+    p.textContent = text;
     log.append(p);
   };
   const wait = (ms: number) => new Promise((r) => setTimeout(r, reduced ? 0 : ms));
@@ -77,28 +77,36 @@ export function initContact() {
     return bad;
   };
 
-  const seal = () => {
+  const markSent = () => {
     sent = true;
     label.textContent = 'Enviar otro';
     form.reset();
-    window.dispatchEvent(new CustomEvent('despacho:seal'));
+    window.dispatchEvent(new CustomEvent('mensaje:enviado'));
+  };
+
+  const reopen = () => {
+    sent = false;
+    label.textContent = idle;
+    window.dispatchEvent(new CustomEvent('mensaje:reabrir'));
   };
 
   form.addEventListener('input', (e) => {
     const t = e.target as HTMLElement;
     const name = (t as HTMLInputElement).name as Field;
     if (name && t.getAttribute('aria-invalid') === 'true') setError(name, null);
-    if (sent) {
-      sent = false;
-      label.textContent = idle;
-      window.dispatchEvent(new CustomEvent('despacho:unseal'));
-    }
+    if (sent) reopen();
   });
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (busy) return;
     log.replaceChildren();
+    // Tras un envío, el botón dice «Enviar otro»: reabre el formulario en lugar de validar el vacío
+    if (sent) {
+      reopen();
+      (form.elements.namedItem('name') as HTMLElement | null)?.focus();
+      return;
+    }
     const data = new FormData(form);
     const bad = validate(data);
     if (bad.length) {
@@ -111,18 +119,14 @@ export function initContact() {
 
     busy = true;
     button.disabled = true;
-    label.textContent = 'Embalando…';
-    print('Validando datos');
-    await wait(260);
-    print('Embalando mensaje');
+    label.textContent = 'Enviando…';
 
     const done = (ok: boolean, lines: string[]) => {
       busy = false;
       button.disabled = false;
       if (ok) {
-        print(`Enviado. N.º ${ref}`, 'ok');
-        lines.forEach((l) => print(l, 'ok'));
-        seal();
+        print('Mensaje enviado. Te respondo al correo que dejaste.', 'ok');
+        markSent();
       } else {
         label.textContent = idle;
         lines.forEach((l) => print(l, 'error'));
@@ -132,7 +136,7 @@ export function initContact() {
     // Trampa para bots: el campo oculto solo lo llenan programas. Fingimos éxito y no enviamos nada.
     if (String(data.get('company') ?? '').trim() !== '') {
       await wait(520);
-      return done(true, ['Te respondo al correo que dejaste.']);
+      return done(true, []);
     }
 
     if (!ACCESS_KEY) {
@@ -167,7 +171,7 @@ export function initContact() {
         wait(520),
       ]);
       const json = (await res.json().catch(() => ({}))) as { success?: boolean; message?: string };
-      if (res.ok && json.success) return done(true, ['Te respondo al correo que dejaste.']);
+      if (res.ok && json.success) return done(true, []);
       console.warn('[contacto] El servicio respondió:', json.message);
       return done(false, ['No se pudo enviar el mensaje en este momento.', 'Puedes escribirme directo al correo de arriba.']);
     } catch {

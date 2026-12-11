@@ -25,7 +25,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#ff5a1f" />
+    <meta name="theme-color" content="#f4efe6" />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     {canonical && <link rel="canonical" href={canonical} />}
@@ -60,7 +60,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
     z-index: 100;
     padding: 0.6rem 1rem;
     background: var(--ink);
-    color: var(--board);
+    color: var(--bg);
     text-decoration: none;
     transform: translateY(-200%);
     transition: transform var(--dur-ui) var(--ease-out);
@@ -82,5 +82,45 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
   }
   .scene.is-ready canvas {
     opacity: 1;
+  }
+
+  /* Etiquetas de capa que acompañan a la ventana cuando se separa */
+  .scene__tag {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    opacity: 0;
+    white-space: nowrap;
+    will-change: transform, opacity;
+    font-family: var(--font-label), ui-monospace, monospace;
+    font-size: 0.74rem;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .scene__tag::before {
+    content: '';
+    width: 2.2rem;
+    height: 1px;
+    background: var(--ink-soft);
+  }
+  .scene__tag span {
+    padding: 0.32rem 0.65rem;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    box-shadow: var(--shadow-float);
+  }
+  .scene__tag b {
+    font-weight: 600;
+    color: var(--accent-strong);
+    margin-right: 0.4rem;
+  }
+  @media (max-width: 900px) {
+    .scene__tag {
+      display: none;
+    }
   }
 </style>

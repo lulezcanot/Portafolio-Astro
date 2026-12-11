@@ -1,6 +1,5 @@
 ---
 mark: lock
-stamp: Seguridad
 title: Autenticación en dos pasos
 order: 3
 year: 2025

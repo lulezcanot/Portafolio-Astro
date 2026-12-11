@@ -1,6 +1,5 @@
 ---
 mark: atom
-stamp: React
 title: Laboratorio React
 order: 6
 year: 2024 – 2025

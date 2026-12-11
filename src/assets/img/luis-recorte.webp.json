@@ -1,0 +1,4 @@
+{
+  "prompt": "Origin: derived from the owner's own photo src/assets/img/Lezcanoimg.jpg (studio portrait, white background). Background removed locally with a flood-fill matte, 1-2px edge erosion and edge colour decontamination (sharp, no external service), plus a few pixels of neck shadow filled from adjacent skin; exported as WebP with alpha and shown in colour over a terracotta arch in the About section. No generative edits to the person.",
+  "createdAt": "2026-10-24T05:51:32.663Z"
+}

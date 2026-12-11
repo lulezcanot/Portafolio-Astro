@@ -3,7 +3,7 @@
 
 export const profile = {
   name: 'Luis Lezcano Tirado',
-  nameLines: ['Luis', 'Lezcano', 'Tirado'],
+  nameLines: ['Luis Lezcano', 'Tirado'],
   role: 'Programador Full Stack Jr',
   roleDetail: 'VTEX IO + React',
   city: 'Trujillo, Perú',

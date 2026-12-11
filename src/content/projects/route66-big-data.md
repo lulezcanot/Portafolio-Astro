@@ -1,6 +1,5 @@
 ---
 mark: chart
-stamp: Big Data
 title: Route66 Big Data
 order: 4
 year: '2023'

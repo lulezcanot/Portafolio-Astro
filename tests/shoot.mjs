@@ -56,7 +56,7 @@ for (const s of sizes) {
 await browser.close();
 console.log(errors.length ? errors.join('\n') : 'sin errores de consola');
 
-// Estados extra: página de caso, menú móvil y caja sellada
+// Estados extra: página de caso, menú móvil y mensaje enviado
 {
   const b2 = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const d = await b2.newPage({ viewport: { width: 1440, height: 900 } });

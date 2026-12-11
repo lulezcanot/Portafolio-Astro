@@ -86,10 +86,10 @@ function initTrack() {
 function initCases() {
   const section = document.querySelector<HTMLElement>('[data-cases]');
   if (!section) return;
-  const tickets = Array.from(section.querySelectorAll<HTMLElement>('[data-ticket]'));
+  const cards = Array.from(section.querySelectorAll<HTMLElement>('[data-card]'));
   const buttons = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-goto]'));
-  const slot = section.querySelector<HTMLElement>('[data-box="casos"]');
-  const n = tickets.length;
+  const slot = section.querySelector<HTMLElement>('[data-stage="casos"]');
+  const n = cards.length;
   if (n < 2) return;
 
   const mm = gsap.matchMedia();
@@ -97,27 +97,28 @@ function initCases() {
   mm.add('(min-width: 901px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)', () => {
     let active = -1;
 
-    const print = (el: HTMLElement) => {
-      el.classList.remove('is-printing');
+    const settle = (el: HTMLElement) => {
+      el.classList.remove('is-settling');
       void el.offsetWidth;
-      el.classList.add('is-printing');
+      el.classList.add('is-settling');
     };
 
     const render = (progress: number) => {
       const pos = progress * (n - 1);
       const now = Math.round(pos);
-      tickets.forEach((t, i) => {
+      cards.forEach((t, i) => {
         const d = i - pos;
         if (d > 0) {
           const y = Math.min(d, 1) * 108;
           t.style.transform = `translateY(${y}%)`;
-          t.style.filter = '';
+          t.style.setProperty('--dim', '0');
           t.style.visibility = d > 1.02 ? 'hidden' : 'visible';
         } else {
-          const s = 1 + Math.max(d, -4) * 0.04;
-          const dim = Math.max(0.5, 1 + d * 0.2);
-          t.style.transform = `translateY(${d * -16}px) scale(${s})`;
-          t.style.filter = `brightness(${dim})`;
+          const s = 1 + Math.max(d, -4) * 0.035;
+          // Las tarjetas que quedan atrás se funden con la arena; a dos niveles ya no se lee nada de su contenido
+          const dim = Math.min(1, -d * 0.5);
+          t.style.transform = `translateY(${d * -14}px) scale(${s})`;
+          t.style.setProperty('--dim', dim.toFixed(2));
           t.style.visibility = d < -3.5 ? 'hidden' : 'visible';
         }
         t.style.zIndex = String(i + 1);
@@ -129,8 +130,11 @@ function initCases() {
           if (i === now) b.setAttribute('aria-current', 'true');
           else b.removeAttribute('aria-current');
         });
-        print(tickets[now]);
-        if (slot) slot.dataset.ry = String(-48 + now * 19);
+        settle(cards[now]);
+        if (slot) {
+          slot.dataset.case = String(now);
+          slot.dataset.ry = String(-38 + now * 7);
+        }
       }
     };
 
@@ -158,19 +162,19 @@ function initCases() {
     return () => {
       st.kill();
       buttons.forEach((b) => b.removeEventListener('click', onClick));
-      tickets.forEach((t) => {
+      cards.forEach((t) => {
         t.style.transform = '';
-        t.style.filter = '';
+        t.style.removeProperty('--dim');
         t.style.visibility = '';
         t.style.zIndex = '';
-        t.classList.remove('is-printing');
+        t.classList.remove('is-settling');
       });
     };
   });
 
-  // Modo lista: las etiquetas se revelan al entrar
+  // Modo lista: las tarjetas se revelan al entrar
   mm.add('(max-width: 900px), (max-height: 599px), (prefers-reduced-motion: reduce)', () => {
-    tickets.forEach((t) => t.setAttribute('data-reveal', ''));
+    cards.forEach((t) => t.setAttribute('data-reveal', ''));
     initReveals();
   });
 }

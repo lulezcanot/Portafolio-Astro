@@ -10,13 +10,13 @@ export default defineConfig({
   },
   fonts: [
     {
-      name: 'Big Shoulders Display',
+      name: 'Bricolage Grotesque',
       cssVariable: '--font-display',
       provider: fontProviders.fontsource(),
-      weights: [800, 900],
+      weights: [600, 700, 800],
       styles: ['normal'],
       subsets: ['latin'],
-      fallbacks: ['Arial Narrow', 'sans-serif'],
+      fallbacks: ['system-ui', 'sans-serif'],
     },
     {
       name: 'Archivo',
@@ -28,10 +28,10 @@ export default defineConfig({
       fallbacks: ['system-ui', 'sans-serif'],
     },
     {
-      name: 'B612 Mono',
+      name: 'JetBrains Mono',
       cssVariable: '--font-label',
       provider: fontProviders.fontsource(),
-      weights: [400, 700],
+      weights: [400, 600],
       styles: ['normal'],
       subsets: ['latin'],
       fallbacks: ['ui-monospace', 'monospace'],

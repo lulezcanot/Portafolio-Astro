@@ -1,6 +1,6 @@
 # Portafolio · Luis Lezcano Tirado
 
-Portafolio hecho con Astro. El mundo visual es **Despacho**: una caja de cartón en Three.js que se pliega, se abre y se sella mientras recorres el sitio; los casos son etiquetas térmicas y el formulario de contacto es una etiqueta de envío.
+Portafolio hecho con Astro. El mundo visual es **Taller de capas**: una ventana de navegador en Three.js que se separa en cuatro placas (estructura, estilos, componentes y pantalla) mientras recorres el sitio; las secciones se apilan como hojas, los casos son tarjetas y al enviar el formulario las capas se juntan en una sola placa. Paleta Arcilla y crema (crema, arena, tinta y terracota como único acento).
 
 ## Stack
 
@@ -23,7 +23,9 @@ node tests/shoot.mjs   # capturas en .impeccable/review/
 | Datos personales, experiencia, trayectoria, habilidades, redes | `src/data/profile.ts` |
 | Casos (proyectos) | `src/content/projects/*.md` |
 | CV descargable | `public/cv-luis-lezcano-tirado.pdf` |
-| Caja 3D (geometría, etiqueta, poses por sección) | `src/scripts/scene.ts` y los atributos `data-box` de cada sección |
+| Ventana 3D (placas, pantallas pintadas, etiquetas, poses por sección) | `src/scripts/scene.ts` y los atributos `data-stage`, `data-spread`, `data-screen` de cada sección |
+| Íconos de los casos (SVG y canvas comparten los trazos) | `src/data/marks.ts` |
+| Retrato recortado sobre el arco | `src/assets/img/luis-recorte.webp` (recorte local de `Lezcanoimg.jpg`) |
 | Movimiento (scroll, pila de casos, revelados) | `src/scripts/motion.ts` |
 | Colores, tipografías y curvas | `src/styles/global.css`, `astro.config.mjs` (fuentes) |
 
@@ -42,4 +44,5 @@ Sin la key, el formulario muestra un aviso y deja el correo a la vista. El campo
 - Dominio final: descomenta `site` en `astro.config.mjs` con tu dominio para activar las etiquetas canonical y Open Graph url.
 - LinkedIn: el CV enlaza `/in/luis-lezcano-tirado-66b4b5285/`; si tu URL pública es `/in/luis-lezcano-tirado/`, cámbiala en `src/data/profile.ts`.
 - Imagen para compartir (Open Graph): aún no hay.
-- Sellos de los casos (`src/components/ProjectMark.astro`) y portadas: son material dibujado provisional. Reemplázalos por capturas reales de cada proyecto cuando las tengas.
+- Íconos de los casos (`src/components/ProjectMark.astro`) y portadas: son material dibujado provisional. Reemplázalos por capturas reales de cada proyecto cuando las tengas.
+- La foto de origen es tipo pasaporte (fondo blanco, gesto neutro). Si tienes una más relajada, recórtala igual y reemplaza `luis-recorte.webp`.
