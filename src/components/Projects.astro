@@ -80,7 +80,7 @@ const two = (v: number) => String(v).padStart(2, '0');
                 ))}
               </ul>
             </div>
-            <footer class="case-card__foot">
+            <footer class:list={['case-card__foot', { 'has-sites': p.data.links.sites?.length }]}>
               <p class="case-card__meta data">{p.data.stack.slice(0, 3).join(' · ')}</p>
               <div class="case-card__links">
                 <a class="go" href={`/proyectos/${p.id}/`}>
@@ -95,6 +95,12 @@ const two = (v: number) => String(v).padStart(2, '0');
                     <span class="sr-only"> (abre en una pestaña nueva)</span>
                   </a>
                 )}
+                {p.data.links.sites?.map((s) => (
+                  <a class="ext" href={s.url} target="_blank" rel="noopener noreferrer">
+                    {s.label}
+                    <span class="sr-only"> (sitio en vivo, abre en una pestaña nueva)</span>
+                  </a>
+                ))}
               </div>
             </footer>
           </article>
@@ -317,12 +323,20 @@ const two = (v: number) => String(v).padStart(2, '0');
   .case-card__meta {
     color: var(--ink-soft);
   }
+  /* Con sitios en vivo el pie se queda sin espacio; las tecnologías ya están en los chips */
+  .has-sites .case-card__meta {
+    display: none;
+  }
+  .has-sites {
+    justify-content: flex-end;
+  }
   .case-card__links {
     position: relative;
     z-index: 2;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 1.2rem;
+    gap: 0.5rem 1.2rem;
     font-weight: 600;
   }
   .go {
@@ -418,7 +432,8 @@ const two = (v: number) => String(v).padStart(2, '0');
       position: absolute;
       inset: 0 0 auto 0;
       max-height: 100%;
-      min-height: min(30rem, 100%);
+      /* --card-h lo pone motion.ts: la altura de la tarjeta más alta */
+      min-height: var(--card-h, min(30rem, 100%));
       transform-origin: 50% 100%;
     }
   }

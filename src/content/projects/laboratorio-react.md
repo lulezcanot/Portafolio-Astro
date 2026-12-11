@@ -1,7 +1,7 @@
 ---
 mark: atom
 title: Laboratorio React
-order: 6
+order: 7
 year: 2024 – 2025
 role: Autoaprendizaje
 context: Proyecto personal

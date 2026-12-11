@@ -1,5 +1,5 @@
-// Fuente única de datos personales. Todo sale del CV (Cv-Lezcano Tirado Luis.pdf),
-// del portafolio anterior y de GitHub. Edita aquí; no hay nada inventado.
+// Fuente única de datos personales. Todo sale del CV (CV_Lezcano Tirado Luis.pdf),
+// del portafolio anterior, de GitHub y de los proyectos freelance. Edita aquí; no hay nada inventado.
 
 export const profile = {
   name: 'Luis Lezcano Tirado',
@@ -12,14 +12,15 @@ export const profile = {
   email: 'luislezcano.04.05@gmail.com',
   cv: '/cv-luis-lezcano-tirado.pdf',
   summary:
-    'Ingeniero de Sistemas egresado de la Universidad César Vallejo. Autodidacta, proactivo y con ganas de resolver problemas. Construyo y mantengo tiendas online con VTEX IO y React, y quiero especializarme en Front End: interfaces dinámicas, eficientes y pensadas para quien las usa.',
+    'Ingeniero de Sistemas egresado de la Universidad César Vallejo. Desarrollo y personalizo tiendas online sobre VTEX IO con React, TypeScript y Node.js: componentes del Store Framework, integraciones con APIs REST y GraphQL, y mejoras en tiendas que ya están en producción. Quiero seguir creciendo en Front End: interfaces dinámicas, eficientes y pensadas para quien las usa.',
   about: [
     'Soy Luis, de Trujillo. Estudié Ingeniería de Sistemas y me quedé con lo que más disfrutaba: la programación web.',
-    'Desde febrero de 2025 trabajo en Consultora Transformación Digital, primero como practicante Frontend y desde diciembre como Programador Full Stack Junior. Mantengo y hago evolucionar tiendas en línea con VTEX IO y React: maquetación, componentes custom, rendimiento y estabilidad.',
+    'Desde febrero de 2025 trabajo en Consultora Transformación Digital, primero como practicante Frontend y desde diciembre como Programador Full Stack Junior. Desarrollo componentes del Store Framework de VTEX IO con React y TypeScript, conecto servicios con APIs REST y GraphQL, y resuelvo incidencias en tiendas que ya están en producción.',
+    'En mis ratos libres hago webs para negocios de Trujillo: la de la Pizzería San Remo, con un configurador para armar tu pizza, y la de Savia Lounge.',
     'Fuera del código: gimnasio, música y básquet.',
   ],
   links: {
-    linkedin: 'https://www.linkedin.com/in/luis-lezcano-tirado-66b4b5285/',
+    linkedin: 'https://www.linkedin.com/in/luis-lezcano-tirado/',
     github: 'https://github.com/lulezcanot',
     instagram: 'https://www.instagram.com/luis_lezcanot/',
   },
@@ -27,12 +28,15 @@ export const profile = {
 
 export type Experience = {
   company: string;
+  /** Aclaración junto al nombre de la empresa; se toma de la primera entrada de cada empresa. */
+  context?: string;
   role: string;
   from: string;
   to: string;
   points: string[];
 };
 
+// Las entradas de una misma empresa van seguidas: Timeline.astro las agrupa en un bloque.
 export const experience: Experience[] = [
   {
     company: 'Consultora Transformación Digital S.A.C.',
@@ -40,9 +44,10 @@ export const experience: Experience[] = [
     from: 'Dic 2025',
     to: 'Actualidad',
     points: [
-      'Mantenimiento y evolución continua de tiendas en línea con VTEX IO y React.',
-      'Estabilidad, escalabilidad y correcto funcionamiento de cada web.',
-      'Código limpio, control de versiones y entrega constante bajo Scrum.',
+      'Desarrollo y personalización de componentes del Store Framework de VTEX IO con React, TypeScript y Node.js.',
+      'Servicios y funcionalidades custom adaptados a cada e-commerce.',
+      'Integración con APIs REST y consultas GraphQL para gestionar el catálogo.',
+      'Análisis y resolución de incidencias en aplicaciones VTEX, checkout y servicios de la plataforma.',
     ],
   },
   {
@@ -55,6 +60,18 @@ export const experience: Experience[] = [
       'Maquetación, componentes custom, optimización del rendimiento y mejora de la experiencia de usuario.',
     ],
   },
+  {
+    company: 'Freelance',
+    context: 'En mis ratos libres, en paralelo a mi trabajo en la consultora.',
+    role: 'Desarrollador web freelance',
+    from: 'Oct 2026',
+    to: 'Actualidad',
+    points: [
+      'Webs para negocios de Trujillo: Pizzería San Remo y Savia Lounge.',
+      'Diseño y desarrollo completo con Astro y TypeScript, hasta la publicación.',
+      'Configurador de pizzas, carta de servicios y pedidos o reservas directo por WhatsApp.',
+    ],
+  },
 ];
 
 export const timeline = [
@@ -64,21 +81,30 @@ export const timeline = [
   { year: '2024', text: 'Empieza con React y arma sus primeros proyectos en GitHub.' },
   { year: '2025', text: 'Egresa de Ingeniería de Sistemas. En febrero entra a Consultora Transformación Digital como practicante Frontend.' },
   { year: 'Dic 2025', text: 'Pasa a Programador Full Stack Junior: tiendas VTEX IO + React.' },
+  { year: 'Oct 2026', text: 'En sus ratos libres, sin dejar la consultora, empieza a hacer webs freelance: Pizzería San Remo y Savia Lounge.' },
 ] as const;
 
 export const skills = [
-  { group: 'Front End', items: ['HTML', 'CSS', 'JavaScript', 'React', 'VTEX IO'] },
-  { group: 'Lenguajes', items: ['Java', 'JavaScript', 'SQL'] },
-  { group: 'Datos', items: ['SQL', 'NoSQL', 'ETL', 'Data Mart', 'Cubo OLAP', 'Power BI'] },
-  { group: 'Diseño de sistemas', items: ['UML', 'Diseño orientado a objetos', 'Metodologías de análisis'] },
-  { group: 'Equipo', items: ['Git', 'GitHub', 'Bitbucket', 'Scrum'] },
+  { group: 'Front End', items: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Astro'] },
+  { group: 'E-commerce', items: ['VTEX IO', 'Store Framework', 'VTEX Toolbelt'] },
+  { group: 'Backend e integraciones', items: ['Node.js', 'APIs REST', 'GraphQL', 'NestJS'] },
+  { group: 'Bases de datos', items: ['SQL', 'PostgreSQL', 'MySQL', 'NoSQL'] },
+  { group: 'Datos', items: ['ETL', 'Data Mart', 'Cubo OLAP', 'Power BI'] },
+  { group: 'Lenguajes y diseño', items: ['Java', 'UML', 'Diseño orientado a objetos', 'Metodologías de análisis'] },
+  { group: 'Equipo y herramientas', items: ['Git', 'GitHub', 'Bitbucket', 'Jira', 'Scrum', 'Microsoft Azure'] },
+  { group: 'IA aplicada', items: ['Claude Code', 'ChatGPT', 'Agentes y automatización'] },
   { group: 'Base', items: ['Redes', 'Ciberseguridad (fundamentos)', 'Excel intermedio'] },
 ] as const;
 
 export const marquee = [
   'React',
   'VTEX IO',
+  'TypeScript',
   'JavaScript',
+  'Node.js',
+  'GraphQL',
+  'Next.js',
+  'Astro',
   'HTML',
   'CSS',
   'Java',

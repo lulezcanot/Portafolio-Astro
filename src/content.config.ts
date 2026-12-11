@@ -17,9 +17,11 @@ const projects = defineCollection({
       .object({
         repo: z.url().optional(),
         demo: z.url().optional(),
+        /** Sitios en vivo con nombre propio (un caso puede reunir varios). */
+        sites: z.array(z.object({ label: z.string(), url: z.url() })).optional(),
       })
       .default({}),
-    mark: z.enum(['cart', 'quiz', 'lock', 'chart', 'neural', 'atom']),
+    mark: z.enum(['cart', 'quiz', 'lock', 'chart', 'neural', 'atom', 'shop']),
     note: z.string().optional(),
   }),
 });

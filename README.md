@@ -22,7 +22,8 @@ node tests/shoot.mjs   # capturas en .impeccable/review/
 | --- | --- |
 | Datos personales, experiencia, trayectoria, habilidades, redes | `src/data/profile.ts` |
 | Casos (proyectos) | `src/content/projects/*.md` |
-| CV descargable | `public/cv-luis-lezcano-tirado.pdf` |
+| CV descargable | `public/cv-luis-lezcano-tirado.pdf` (copia de `CV_Lezcano Tirado Luis.pdf`) |
+| Enlaces en vivo de un caso (uno o varios sitios) | `links.sites` en el frontmatter del caso |
 | Ventana 3D (placas, pantallas pintadas, etiquetas, poses por sección) | `src/scripts/scene.ts` y los atributos `data-stage`, `data-spread`, `data-screen` de cada sección |
 | Íconos de los casos (SVG y canvas comparten los trazos) | `src/data/marks.ts` |
 | Retrato recortado sobre el arco | `src/assets/img/luis-recorte.webp` (recorte local de `Lezcanoimg.jpg`) |
@@ -42,7 +43,6 @@ Sin la key, el formulario muestra un aviso y deja el correo a la vista. El campo
 ## Pendiente de confirmar
 
 - Dominio final: descomenta `site` en `astro.config.mjs` con tu dominio para activar las etiquetas canonical y Open Graph url.
-- LinkedIn: el CV enlaza `/in/luis-lezcano-tirado-66b4b5285/`; si tu URL pública es `/in/luis-lezcano-tirado/`, cámbiala en `src/data/profile.ts`.
 - Imagen para compartir (Open Graph): aún no hay.
 - Íconos de los casos (`src/components/ProjectMark.astro`) y portadas: son material dibujado provisional. Reemplázalos por capturas reales de cada proyecto cuando las tengas.
 - La foto de origen es tipo pasaporte (fondo blanco, gesto neutro). Si tienes una más relajada, recórtala igual y reemplaza `luis-recorte.webp`.

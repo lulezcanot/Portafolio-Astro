@@ -98,6 +98,14 @@ const two = (v: number) => String(v).padStart(2, '0');
                 </a>
               )
             }
+            {
+              d.links.sites?.map((s) => (
+                <a class="btn" href={s.url} target="_blank" rel="noopener noreferrer">
+                  Ver {s.label}
+                  <span class="sr-only"> (abre en una pestaña nueva)</span>
+                </a>
+              ))
+            }
             <a class="btn btn--ghost" href="/#casos">Todos los casos</a>
           </div>
         </div>
@@ -237,6 +245,37 @@ const two = (v: number) => String(v).padStart(2, '0');
     max-width: 52ch;
     font-size: var(--step-0);
     color: var(--ink-soft);
+  }
+  /* El markdown de cada caso no recibe el scope del componente: por eso :global */
+  .prose > :global(* + *) {
+    margin-top: 0.9rem;
+  }
+  .prose > :global(h3) {
+    margin-top: 1.8rem;
+    font-size: var(--step-1);
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  .prose > :global(h3 + p) {
+    margin-top: 0.5rem;
+  }
+  .prose :global(ul) {
+    display: grid;
+    gap: 0.45rem;
+  }
+  .prose :global(ul li) {
+    position: relative;
+    padding-left: 1.2rem;
+  }
+  .prose :global(ul li)::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.7em;
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--accent);
   }
   .note {
     padding: 0.7rem 0.9rem;

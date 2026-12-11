@@ -43,8 +43,9 @@ for (const s of sizes) {
     // Recorrido por la pila de casos
     const top = await page.evaluate(() => document.querySelector('#casos').getBoundingClientRect().top + window.scrollY);
     const span = await page.evaluate(() => document.querySelector('#casos').offsetHeight - innerHeight);
-    for (const i of [2, 4]) {
-      await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), top + (i / 5) * span);
+    const last = (await page.locator('[data-card]').count()) - 1;
+    for (const i of [1, 2, 4]) {
+      await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), top + (i / last) * span);
       await page.waitForTimeout(1800);
       await page.screenshot({ path: `${out}/desktop-casos-${i}.png` });
     }
@@ -63,6 +64,9 @@ console.log(errors.length ? errors.join('\n') : 'sin errores de consola');
   await d.goto(new URL('/proyectos/route66-big-data/', url).href, { waitUntil: 'networkidle' });
   await d.waitForTimeout(800);
   await d.screenshot({ path: `${out}/desktop-detalle.png`, fullPage: true });
+  await d.goto(new URL('/proyectos/trabajos-freelance/', url).href, { waitUntil: 'networkidle' });
+  await d.waitForTimeout(800);
+  await d.screenshot({ path: `${out}/desktop-freelance.png`, fullPage: true });
 
   await d.goto(url, { waitUntil: 'networkidle' });
   await d.waitForTimeout(2500);

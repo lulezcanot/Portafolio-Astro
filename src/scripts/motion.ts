@@ -97,6 +97,14 @@ function initCases() {
   mm.add('(min-width: 901px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)', () => {
     let active = -1;
 
+    // Todas las tarjetas miden lo que la más alta: así la siguiente, que espera al 108% de su
+    // propia altura, nunca tapa el pie de la activa aunque esta tenga más contenido.
+    const fit = () => {
+      section.style.removeProperty('--card-h');
+      const h = Math.max(...cards.map((c) => c.offsetHeight));
+      section.style.setProperty('--card-h', `${h}px`);
+    };
+
     const settle = (el: HTMLElement) => {
       el.classList.remove('is-settling');
       void el.offsetWidth;
@@ -138,12 +146,16 @@ function initCases() {
       }
     };
 
+    fit();
     const st = ScrollTrigger.create({
       trigger: section,
       start: 'top top',
       end: 'bottom bottom',
       onUpdate: (self) => render(self.progress),
-      onRefresh: (self) => render(self.progress),
+      onRefresh: (self) => {
+        fit();
+        render(self.progress);
+      },
     });
     render(st.progress);
 
@@ -161,6 +173,7 @@ function initCases() {
 
     return () => {
       st.kill();
+      section.style.removeProperty('--card-h');
       buttons.forEach((b) => b.removeEventListener('click', onClick));
       cards.forEach((t) => {
         t.style.transform = '';

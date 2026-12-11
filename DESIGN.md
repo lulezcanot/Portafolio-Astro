@@ -1,231 +1,290 @@
 ---
 name: Portafolio Luis Lezcano Tirado
-description: Despacho, el banco de empaque de una tienda online. Campo naranja de cinta, etiqueta de cartón troquelado, tinta térmica y una caja 3D que se pliega, se etiqueta y se sella.
+description: Taller de capas, a warm cream workbench where an interface is assembled in layers. Rounded sheets stack over each other, terracotta is the only accent, and a persistent Three.js browser window splits into four plates (structure, styles, components, screen).
 colors:
-  tape: "#ff5a1f"
-  tape-deep: "#e8430b"
-  board: "#f3f2ec"
-  board-dim: "#d9d7cd"
-  ink: "#111111"
-  ink-soft: "#2a2927"
-  film: "#2f5bff"
-  film-light: "#8aa4ff"
+  bg: "#f4efe6"
+  surface: "#fbf8f2"
+  sand: "#e9e2d4"
+  sand-deep: "#ddd3c0"
+  ink: "#1d1a16"
+  ink-soft: "#5a5248"
+  accent: "#c8532b"
+  accent-strong: "#a63f18"
+  accent-light: "#e27a50"
+  accent-wash: "#f1d3c2"
+  olive: "#6b7a5e"
+  olive-strong: "#4f5e44"
+  on-ink-soft: "#b9afa0"
   error: "#a3200c"
-  error-border: "#b3260f"
-  error-wash: "#fff4f0"
+  error-wash: "#fbe9e3"
 typography:
   display:
-    fontFamily: "Big Shoulders Display, Arial Narrow, sans-serif"
-    fontSize: "clamp(3rem, 1.5rem + 6.4vw, 6rem)"
-    fontWeight: 900
-    lineHeight: 0.88
-    letterSpacing: "-0.01em"
-  headline:
-    fontFamily: "Big Shoulders Display, Arial Narrow, sans-serif"
-    fontSize: "clamp(2.6rem, 1.6rem + 4.2vw, 5rem)"
-    fontWeight: 900
-    lineHeight: 0.88
-    letterSpacing: "-0.01em"
-  title:
-    fontFamily: "Big Shoulders Display, Arial Narrow, sans-serif"
-    fontSize: "clamp(1.25rem, 1.1rem + 0.7vw, 1.65rem)"
-    fontWeight: 900
+    fontFamily: "Bricolage Grotesque, system-ui, sans-serif"
+    fontSize: "clamp(2.9rem, 1.4rem + 6vw, 5.6rem)"
+    fontWeight: 700
     lineHeight: 1
-    letterSpacing: "0.01em"
+    letterSpacing: "-0.03em"
+  headline:
+    fontFamily: "Bricolage Grotesque, system-ui, sans-serif"
+    fontSize: "clamp(2.4rem, 1.5rem + 3.8vw, 4.4rem)"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "-0.03em"
+  title:
+    fontFamily: "Bricolage Grotesque, system-ui, sans-serif"
+    fontSize: "clamp(1.25rem, 1.1rem + 0.7vw, 1.65rem)"
+    fontWeight: 700
+    lineHeight: 1.05
+    letterSpacing: "-0.025em"
   body:
     fontFamily: "Archivo, system-ui, sans-serif"
     fontSize: "clamp(1rem, 0.96rem + 0.2vw, 1.125rem)"
-    fontWeight: 500
-    lineHeight: 1.55
+    fontWeight: 400
+    lineHeight: 1.6
   label:
-    fontFamily: "B612 Mono, ui-monospace, monospace"
+    fontFamily: "JetBrains Mono, ui-monospace, monospace"
     fontSize: "clamp(0.78rem, 0.74rem + 0.18vw, 0.875rem)"
     fontWeight: 400
-    lineHeight: 1.55
-    letterSpacing: "0.02em"
+    lineHeight: 1.5
+    letterSpacing: "0"
 rounded:
-  none: "0"
+  sm: "10px"
+  md: "16px"
+  lg: "22px"
+  xl: "30px"
+  pill: "999px"
   dot: "50%"
 spacing:
   gutter: "clamp(1.25rem, 4vw, 3.5rem)"
+  measure: "62ch"
   xs: "0.4rem"
   sm: "0.8rem"
-  md: "1.6rem"
+  md: "1.4rem"
   lg: "2.4rem"
-  section: "clamp(4.5rem, 9vw, 7rem)"
+  section: "clamp(5.5rem, 10vw, 8.5rem)"
 components:
-  tape-button:
+  button-primary:
     backgroundColor: "{colors.ink}"
-    textColor: "{colors.board}"
+    textColor: "{colors.bg}"
     typography: "{typography.title}"
-    rounded: "{rounded.none}"
-    padding: "1rem 1.6rem 1.35rem"
-  tape-button-hover:
-    backgroundColor: "{colors.board}"
+    rounded: "{rounded.pill}"
+    padding: "0.8rem 1.4rem"
+  button-ghost:
+    backgroundColor: "transparent"
     textColor: "{colors.ink}"
-  nav-cv-cell:
-    backgroundColor: "{colors.tape}"
+    rounded: "{rounded.pill}"
+    padding: "0.8rem 1.4rem"
+  button-ghost-hover:
+    backgroundColor: "{colors.sand}"
+    textColor: "{colors.ink}"
+  nav-pill:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    padding: "0.4rem"
+  nav-cv:
+    backgroundColor: "{colors.accent-strong}"
+    textColor: "{colors.surface}"
+    rounded: "{rounded.pill}"
+    padding: "0.55rem 0.95rem"
+  status-chip:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    padding: "0.4rem 0.95rem 0.4rem 0.75rem"
+  chip:
     textColor: "{colors.ink}"
     typography: "{typography.label}"
-    padding: "0.6rem 1rem"
-  nav-cv-cell-hover:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.board}"
-  ticket:
-    backgroundColor: "{colors.board}"
+    rounded: "{rounded.pill}"
+    padding: "0.2rem 0.6rem"
+  case-card:
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-  ticket-bar:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.board}"
+    rounded: "{rounded.lg}"
+  case-card-bar:
+    backgroundColor: "{colors.sand}"
+    textColor: "{colors.ink-soft}"
     typography: "{typography.label}"
-    padding: "0.5rem 1rem"
-  chip-stack:
-    textColor: "{colors.ink}"
-    typography: "{typography.label}"
-    rounded: "{rounded.none}"
-    padding: "0.2rem 0.55rem"
   field-input:
+    backgroundColor: "{colors.bg}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    padding: "0.7rem 0.8rem"
-  status-badge:
-    backgroundColor: "{colors.board}"
-    textColor: "{colors.ink}"
-    typography: "{typography.label}"
-    padding: "0.45rem 0.8rem"
+    rounded: "12px"
+    padding: "0.7rem 0.85rem"
 ---
 
 # Design System: Portafolio Luis Lezcano Tirado
 
 ## Overview
 
-**Creative North Star: "Despacho"**
+**Creative North Star: "Taller de capas"**
 
-The site is the packing bench of an online store. A tape-orange field is the committed ground; die-cut board labels, thermal-ink type and a single pallet-film blue sit on it as the objects of the bench. A persistent WebGL box (Three.js, orthographic) lies flat, folds, closes and seals as the visitor scrolls, driven by the `[data-box]` slots in each section. Everything else is label, ticket, barcode and perforation: the page reads as a shipment being prepared.
+Luis builds interfaces in layers: structure, styles, components, screen. The site is that interface being assembled and pulled apart in front of the visitor. A warm cream floor holds rounded sheets that stack over each other as you scroll, and one persistent object carries the story: a Three.js browser window (orthographic) split into four plates labelled HTML, CSS, React and UI. Each section tells the window how to pose through `[data-stage]` slots. It sits assembled in the hero, explodes with layer tags in "Sobre mí", shows the active case's screen in "Casos", and paints a mini form in "Contacto". Sending the form flattens the plates into one that reads "Mensaje enviado".
 
-The system is flat, hard-edged and ruled. Depth comes from 2-4px ink borders, black bars on white cards, and a dark perforated seam, never from rounding or glass. Density is generous at display scale (one huge condensed word per section) and tight at data scale (mono label rows, dashed field rules). The system rejects the dark neon developer portfolio and the glass card.
+The system is warm, soft-edged and quiet. Depth comes from stacked sheets with rounded top corners and long, low-contrast shadows, never from glass, neon or hard offsets. Terracotta is the single accent and appears as shapes and small marks. Text on terracotta always uses the stronger shade.
+
+The previous direction, "Despacho" (tape-orange field, condensed uppercase type, zero radius, thermal labels and a cardboard box), is an explicit anti-reference. Do not bring any of it back.
 
 **Key Characteristics:**
-- Tape orange is the ground of hero, casos and contacto; ink is the ground of Stack; board is only ever an object on the ground.
-- Zero border radius everywhere except the status dot and the browser scrollbar thumb.
-- Condensed uppercase display + proportional grotesque body + mono for label data only.
-- Sections meet at scalloped perforations (the seam), the upper color biting into the lower.
-- Sticky pinned ticket stack for casos on large screens with motion; a plain list otherwise.
-- All shipping covers and project stamps are provisional authored material, meant to be replaced by real screenshots.
+- Cream (`bg`) is the floor. Sections alternate cream, sand and ink, and each new section is a sheet laid over the previous one.
+- Rounded everywhere: pills for buttons, chips and nav; `r-lg` for cards and panels; `r-xl` for sheet tops.
+- Sentence-case grotesque display (Bricolage Grotesque), plain grotesque body (Archivo), and mono (JetBrains Mono) only for data.
+- A colour portrait cut out over a terracotta arch is the human anchor in "Sobre mí".
+- On large screens the cases are a pinned stack of cards replaced by scroll. Otherwise they are a plain list.
+- Project icons (`ProjectMark`) are provisional authored material, meant to be replaced by real screenshots.
 
 ## Colors
 
-A two-field palette: loud tape orange and thermal black, with off-white board as the only light object and one cold blue held back for state.
+A warm, low-saturation palette: cream and sand surfaces, brown-black ink, terracotta as the only accent, and olive held back for state.
 
 ### Primary
-- **Packing Tape Orange** (`tape`): page ground in hero, casos and contacto; the CV nav cell; the active nav underline; marquee text on ink; the stripe on tape buttons; focus-field underline. Text on it is always ink.
-- **Tape Deep** (`tape-deep`): caret color and radio focus ring only. Never a fill.
+- **Terracotta** (`accent`): shapes with no text on them, such as the portrait arch, list bullets, the timeline's current dot, the Stack marquee separators and the chip dot.
+- **Terracotta Strong** (`accent-strong`): terracotta that carries text or acts as a control. This covers the CV nav pill, the active case number, external links ("Código", live sites), focus outlines, the form's focus border, the caret and the timeline fill. Contrast is 5.5:1 on cream and 4.9:1 on sand.
+- **Terracotta Light** (`accent-light`): the accent on ink grounds (Stack group names, footer hover, selection on ink).
+- **Terracotta Wash** (`accent-wash`): text selection on light grounds and the 3px focus ring around inputs.
 
 ### Secondary
-- **Pallet-Film Blue** (`film`): status dot, external links (`Código`), success lines in the form log, and the blue strip on the poster box. Used on board, never as a field. `film-light` exists for ink grounds and is not yet used by the build.
+- **Olive** (`olive`): the availability dot in the hero status chip. Never a field.
+- **Olive Strong** (`olive-strong`): success lines in the contact form log.
 
 ### Neutral
-- **Die-Cut Board** (`board`): ticket and slip surfaces, nav bar, status badge, text on ink. 
-- **Board Dim** (`board-dim`): defined for shaded faces; light use.
-- **Thermal Ink** (`ink`): all text on tape and board, every border, bar and rule, the Stack section ground, selection background.
-- **Ink Soft** (`ink-soft`): disabled/in-progress submit button only.
-- **Error trio** (`error`, `error-border`, `error-wash`): invalid field border, wash and message text. Authored in the form only.
+- **Cream** (`bg`): page floor, hero, Casos and Contacto. Also `theme-color`.
+- **Surface** (`surface`): cards, nav pill, status chip, contact panel, layer tags.
+- **Sand** (`sand`): alternate sheets ("Sobre mí", Trayectoria), card header bars, the active nav link, ghost-button hover.
+- **Sand Deep** (`sand-deep`): scrollbar thumb and the darker sides of the 3D plates.
+- **Ink** (`ink`): text, primary buttons, the Stack and footer grounds.
+- **Ink Soft** (`ink-soft`): secondary text on cream and sand, labels, the disabled submit button.
+- **On-Ink Soft** (`on-ink-soft`): secondary text on ink.
+- **Lines**: `--line` (ink at 14%) for dividers and card borders; `--line-strong` (ink at 30%) for chip, input and ghost-button borders.
+- **Error pair** (`error`, `error-wash`): invalid field border and wash, error messages and error log lines.
 
 ### Named Rules
-**The Committed Field Rule.** Orange is a ground, not an accent. Sections are either orange, ink or board; do not sprinkle orange chips on a white page.
-**The Cold Blue Rule.** Film blue appears only for state and links on board. If blue is the loudest thing on a screen, it is wrong.
-**The Ink-On-Tape Rule.** Text on orange is ink, never white; white-on-orange fails contrast.
+**The One Accent Rule.** Terracotta is the only accent. If you need a second colour to signal something, use olive for state. Never add blue, purple or gradients.
+**The Strong-For-Text Rule.** Plain `accent` never carries text. Text and controls in terracotta use `accent-strong` on light grounds and `accent-light` on ink.
+**The Olive Is State Rule.** Olive only says "available" or "sent". It is never decoration.
 
 ## Typography
 
-**Display Font:** Big Shoulders Display (800, 900; fallback Arial Narrow, sans-serif)
+**Display Font:** Bricolage Grotesque (600, 700, 800; fallback system-ui, sans-serif)
 **Body Font:** Archivo (400, 500, 700; fallback system-ui, sans-serif)
-**Label/Mono Font:** B612 Mono (400, 700; fallback ui-monospace)
+**Label/Mono Font:** JetBrains Mono (400, 600; fallback ui-monospace, monospace)
 
-**Character:** A condensed shipping-crate grotesque shouting section names, a plain readable body, and a cockpit-legible mono that behaves like thermal-printer output. Fonts load through the Astro Fonts API (fontsource) into `--font-display`, `--font-body`, `--font-label`.
+**Character:** A friendly, slightly quirky grotesque in sentence case for headings, a neutral readable body, and a mono that behaves like code annotations. Fonts load through the Astro Fonts API (fontsource) into `--font-display`, `--font-body` and `--font-label`. Display and body are preloaded in `BaseLayout`.
 
 ### Hierarchy
-- **Display** (900, `--step-4`, clamp 3rem to 6rem, line-height 0.88-0.92): hero name, section titles Casos and Hablemos, marquee. Uppercase, balanced wrap.
-- **Headline** (900, `--step-3`, clamp 2.6rem to 5rem, 0.88): section title Stack and the pinned Casos title on desktop.
-- **Title** (800-900, `--step-1` to `--step-2`, line-height 1): hero facts column, ticket index, group names, recipient line; ticket titles scale to clamp 2.2rem to 3.8rem at 0.9. Buttons use display face at 1.55-1.65rem, 900.
-- **Body** (500, `--step-0` 1rem to 1.125rem, 1.55): summaries and prose; ticket summaries cap at 52ch, `--measure` is 62ch.
-- **Label** (B612 Mono 400, `--step--1`, +0.02em, uppercase, tabular slashed-zero): `.data` class; ticket bars, field names, stack chips, status. Bars and badges use 700 with 0.1em tracking.
+- **Display** (700, `--step-4`, line-height 1, -0.03em): the hero name only.
+- **Headline** (700, `--step-3`): section titles (Casos, Trayectoria, Stack, Hablemos) and the "Sobre mí" statement, whose words light up with scroll.
+- **Title** (700, `--step-1` to `--step-2`): role names, case card titles, company names, timeline years, the contact recipient line.
+- **Body** (400, `--step-0`, line-height 1.6): summaries and prose. `--measure` is 62ch, case prose caps at 52ch.
+- **Label** (`.label`, 600, `--step--1`, `ink-soft`): field captions such as Contexto, Rol, Qué hice.
+- **Data** (`.data`, JetBrains Mono 400, `--step--1`, tabular slashed-zero numbers): card bars ("Caso 02 / 07"), dates, chips and the stack meta line.
 
 ### Named Rules
-**The Data-Only Mono Rule.** B612 Mono carries measurements, codes, field labels and chips. Never prose, never headings.
-**The One Display Face Rule.** Every heading is Big Shoulders uppercase; sizes come from the `--step-*` scale, not ad hoc.
+**The Mono-Is-Data Rule.** JetBrains Mono carries numbers, dates, codes and technology chips. Never prose, never headings.
+**The Sentence-Case Rule.** Headings are sentence case with tight negative tracking. No uppercase display, no condensed faces.
+**The Step Scale Rule.** Sizes come from `--step--1` to `--step-4`, not ad hoc values.
 
 ## Layout
 
-A 82rem centered column inside a fluid gutter (`clamp(1.25rem, 4vw, 3.5rem)`). Hero is a 7fr/5fr grid (copy left, box slot right); casos is 4fr/8fr (title, index and box left, tickets right); contacto is 5fr/7fr (channels left, slip right). Section padding runs clamp(4.5rem, 9vw, 7rem); the hero is `min-height: 100svh`. The hero name is a ruled table: three 4px ink rows (name left, role / stack / city right), the row height equals 0.92 of the display step.
+An 82rem centred column inside a fluid gutter (`clamp(1.25rem, 4vw, 3.5rem)`). Section padding runs roughly `clamp(5.5rem, 10vw, 8.5rem)` on top and `clamp(4.5rem, 9vw, 7rem)` at the bottom. The hero is `min-height: 100svh`.
 
-Breakpoints observed: 900px (hero, casos, contacto and stack collapse to one column; box moves above hero copy), 820px (nav links become a Menú toggle and sheet), 560px (stack single column, slip bar sheds its second cell), and 600px height (pinned casos is disabled below it). Pinned casos requires width >= 901px, height >= 600px and no reduced motion; section height is `100svh + (n-1) * 70svh`, tickets stack absolutely and are replaced by scroll. Otherwise tickets flow as a plain list, the index and box slots are hidden and mobile ticket stamps are dropped.
+Section grounds in order: hero cream, "Sobre mí" sand, Casos cream, Trayectoria sand, Stack ink (`.on-ink`), Contacto cream, footer ink.
 
-Spacing is rule-driven: gaps of 0.4 / 0.8 / 1.6 / 2.4rem, borders of 2px (fields, chips), 3px (rows, tickets), 4px (hero table, marquee).
+Grids:
+- Hero: 7fr / 5fr (copy left, 3D window slot right).
+- "Sobre mí": the statement, then the portrait (11-17rem) beside the text, plus a slot where the window explodes.
+- Casos: 4fr / 8fr (title, index and window slot left; cards right).
+- Trayectoria: 6fr / 5fr (one block per employer on the left, timeline on the right).
+- Stack: 3-column grid of skill groups (2 at 900px, 1 at 560px), under a looping marquee.
+- Contacto: 5fr / 7fr (channels left, form panel right).
+
+Breakpoints: 900px (every two-column grid collapses, layer tags hide, cases become a list), 820px (nav links fold into a "Menú" sheet), 600px ("Sobre mí" portrait stacks), 560px (Stack becomes a single column). The pinned cases stack needs width >= 901px, height >= 600px and no reduced motion. The section is `100svh + (n - 1) * 70svh` tall, and `motion.ts` sets `--card-h` to the tallest card so every card shares one height. The next card waits at 108% and dimmed cards recede behind the active one.
 
 ## Elevation & Depth
 
-Flat by default; depth is built from ink borders and hard color blocks. The only shadows are soft, low-contrast drop grounds under floating paper: the nav (`0 6px 18px -8px rgb(17 17 17 / 0.45)`), tickets (`0 18px 34px -22px rgb(17 17 17 / 0.7)`) and the contact slip (`0 22px 40px -26px rgb(17 17 17 / 0.8)`). No hard offset shadows, no glow except the status dot's pulse ring in film blue. The persistent box canvas is the one true depth object.
+Depth means sheets of paper on a workbench. There are three shadows, all long, soft and ink-tinted:
+- `--shadow-sheet` (`0 -16px 36px -20px`, ink 30%): cast upward by each section sheet onto the one before it.
+- `--shadow-card` (`0 1px 2px` + `0 18px 36px -22px`): case cards and the contact panel.
+- `--shadow-float` (`0 2px 6px` + `0 20px 40px -20px`): the floating nav pill, the mobile menu sheet and the layer tags.
+
+The 3D window is the one true depth object. Its plates cast a soft ground shadow that widens as they separate.
 
 ### Named Rules
-**The Paper On Bench Rule.** A shadow only says "this paper lies on the bench": long, negative-spread, bottom-weighted. Never colored, never offset-block.
+**The Paper Rule.** A shadow only says "this sheet lies on top". Never coloured, never a hard offset, never a glow (the status-dot pulse is the single exception).
 
 ## Shapes
 
-Square. Radius is 0 on every button, card, chip, field and bar; the single circle is the status dot. Shape comes from borders, perforation and clipping. The seam is a row of 24px scallops (radial-gradient circles, 8.5px radius) biting the next section. The button signature is a 0.4rem diagonal-stripe tape band (135deg, tape and ink, 4px each) on the bottom edge. Ticket headers and the slip header are solid ink bars; row separators are solid (index, channels) or dashed (ticket fields, seen index entries).
+Rounded and soft. Sections are sheets with `r-xl` (30px) top corners. They overlap the previous section by the same amount (`margin-top: -30px`) and cast `--shadow-sheet`. Cards and panels use `r-lg` (22px). Their header bars are sand with matching top corners. Buttons, chips, the nav, the status chip and radio options are pills. Inputs use 12px and index rows use `r-sm`. The portrait arch is a pill-topped shape (`999px 999px r-lg r-lg`) in terracotta. Borders are 1px, using `--line` for dividers or `--line-strong` for controls.
 
 ## Components
 
 ### Buttons
-- **Shape:** square, ink fill, board text, display face 900 uppercase (1.55-1.65rem), padding `1rem 1.6rem 1.35rem` with the tape stripe on the bottom edge.
-- **Hover (pointer devices only):** inverts to board with ink text and a 3px inset ink outline; the arrow nudges 4px. **Active:** scale 0.97 at 120ms. **Disabled/progress:** `ink-soft`.
-- **Text link:** bold underlined inherit color (`Escríbeme`).
-- **Go link (ticket):** small ink block, hover tape fill with ink text; external link `Código` in film blue.
-
-### Tickets (casos)
-- Board surface, 3px ink border, square, soft paper shadow. Header bar `Bulto n/N` and year in mono on ink. Body: display title (whole-card link), summary beside a ProjectMark stamp, a three-field dl with dashed rules (Remitente, Rol, Contenido), mono stack chips. Foot: barcode with LLT code and the go link.
-- **Print behavior:** the active ticket body reveals in 16 steps over 780ms (`steps(16)`), like a thermal printer. Seen tickets in the index stay at 0.72 opacity with a dashed rule (a stub); active index entry is ink with a 0.55rem shift.
+- **Primary** (`.btn`): ink pill, cream text, display face 700 at about 1.05rem, padding `0.8rem 1.4rem`, optional arrow icon.
+- **Ghost** (`.btn--ghost`): transparent pill with a `--line-strong` border and ink text. On hover it fills with sand.
+- **Hover** (pointer devices only): the primary button shifts to `accent-strong` and the arrow nudges 3px. **Press:** `scale(0.97)` at 120ms.
+- **Text links:** inherit colour, underlined with a 0.07em thickness and 0.22em offset. External links use `accent-strong`.
 
 ### Navigation
-- Fixed floating strip, centered, 60rem max, board background with a 2px ink border. Left: LLT ink mark plus name. Middle: four to five text links with a tape underline that scales in on hover and for the current section (`aria-current`). Right: a tape-orange CV cell (mono, 0.1em) that inverts on hover. At 820px the links fold into a Menú toggle opening a clip-path sheet of display-face rows; the last row (Descargar CV) is ink.
+- A floating surface pill, centred, with a 1px line border and `--shadow-float`. On the left, an ink "LLT" pill mark plus the name. In the middle, text links: hover fills them with sand, and the current section (`aria-current`) stays sand. On the right, a terracotta-strong "CV" pill. At 820px the links fold into a "Menú" toggle that opens a clip-path sheet (`r-lg`) whose last row is a terracotta CV link.
+
+### Status chip
+- A surface pill with a 1px border holding a pulsing olive dot and "Abierto a oportunidades". The pulse stops with reduced motion.
 
 ### Chips
-- Mono bold, 2px ink border (board border on ink ground), no fill, no radius. Used for stack and skill groups; radio options in the contact form use the same chip, filled ink when checked.
+- `.chip`: mono 0.78rem, 1px `--line-strong` border, pill, no fill. Used for technologies, the "Sobre mí" quick facts and Stack items. On ink the border uses the cream line. Contact radio options use a larger proportional-type pill that fills ink when checked.
 
-### Inputs / Fields
-- Mono label above (0.7 opacity), transparent 2px ink box, 0 radius. **Focus:** white fill and an inset 5px tape underline. **Error:** `error-border` border, `error-wash` fill, message in `error` bold. Form feedback prints as mono lines revealed in 12 steps (`steps(12)`); success lines are film blue, errors are `error`.
+### Case cards
+- Surface card, `r-lg`, 1px line border, `--shadow-card`. The header bar is sand with mono "Caso NN / NN" and the year. The body has a display title linking to the case page (with a view-transition name), the summary beside a `ProjectMark` icon (76px ink tile), a two-column field list (Contexto, Rol, Qué hice) and technology chips. The footer holds a mono stack line, the "Ver el caso" ink pill, and `accent-strong` links for code or live sites. When a card has live sites, the stack line hides so the links fit.
+- When a card becomes active its body settles in layer by layer (a 420ms rise with a 50ms stagger). Cards behind take a sand veil (`--dim`).
 
-### Contact slip
-- Board paper with an ink header bar (`Despacho de mensaje`, destination city), a recipient line in display face, and the tape-stripe submit button next to a barcode. Channel rows are 3px-ruled, flip to ink on hover with an inline shift.
+### Case page
+- The same card language at page scale. The header has the title and an 88px `ProjectMark`, then a field column (Contexto, Rol, Qué hice, Tecnologías) beside the prose. Prose subheadings are Title size in ink. Prose lists use terracotta dot bullets. A dashed note box comes next, then pill buttons ("Ver el código", "Ver {sitio}", "Todos los casos"), and a "Siguiente caso" link at the end.
 
-### Hero name table
-- Three ruled rows: name lines left, role / stack / city right, built as a repeating ink rule at row height. Lines reveal with a 760ms upward slide, 70ms stagger.
+### Trayectoria
+- One block per employer. Each block has the company name in Title size with an optional `ink-soft` context line (for example "en mis ratos libres"), and roles with mono dates in `accent-strong`, a Title-size role name and terracotta-dot points. The timeline is a 2px rail that fills with `accent-strong` on scroll. Each stop has a cream dot with an ink ring, and the latest stop is terracotta with a ping.
 
-### Barcode and ProjectMark
-- Barcodes are seeded black bars with a mono code; ProjectMark stamps are provisional authored marks and should be swapped for real project screenshots.
+### Stack
+- An ink sheet with a looping marquee of technologies (separated by terracotta dots, paused on hover, static with reduced motion). Below it, skill groups with `accent-light` names and chips with cream borders.
 
-### Persistent box
-- Fixed WebGL canvas. Slots carry `data-fold`, `data-close`, `data-seal`, `data-ry`, `data-size`; an SVG poster of the folded box shows as the no-WebGL fallback and fades out when `data-scene="ready"`.
+### Contact
+- Channel rows (email copy button, LinkedIn, GitHub, Instagram, CV) in a ruled list that fills with sand on hover. The form panel is a surface card with a sand bar and a "Para" label over the recipient's name in Title size, followed by radio pills (Una oportunidad, Un proyecto, Un saludo) and fields.
+- **Fields:** cream fill, 1px `--line-strong` border, 12px radius. **Focus:** surface fill, `accent-strong` border and a 3px `accent-wash` ring. **Error:** `error` border, `error-wash` fill and a bold `error` message.
+- **Log:** feedback prints as short lines with a dot, each rising in over 360ms. Info lines are `ink-soft`, success lines `olive-strong` and errors `error`. No toasts, no alerts.
 
-### Motion
-- `--ease-out` cubic-bezier(.23, 1, .32, 1) for everything; no ease-in on UI. `--dur-press` 120ms, `--dur-ui` 200ms, `--dur-reveal` 560ms; reveals rise 18px with a 60ms stagger. View transitions between pages are 260ms. Reduced motion shows content immediately, stops the marquee and print animations and drops the pinned stack.
+### Portrait
+- A colour cut-out photo (`luis-recorte.webp`) over a terracotta arch. On reveal the arch wipes up with a clip-path over 760ms, then the photo rises.
+
+### 3D window (scene)
+- A fixed WebGL canvas (`z-index: 5`, no pointer events) that fades in when ready (`html[data-scene="ready"]`). It has four extruded plates with rounded corners and textures painted on canvas: Estructura (wireframe), Estilos (palette and type), Componentes (button and card) and Pantalla (a live screen for hero, about, case, contact or sent). It reads its colours and fonts from the CSS tokens at start-up.
+- Slots set the pose with `data-spread`, `data-ry`, `data-rx`, `data-size`, `data-screen`, `data-case`, `data-tags` and `data-hidden`. Hovering the window opens the plates a little more.
+- **Layer tags:** DOM labels (surface pill, mono key in `accent-strong`) that follow each plate's edge while the window is exploded. They hide below 900px.
+- **Fallback:** an SVG poster in the hero slot that fades out when the scene is ready. Without WebGL (`html.no-webgl`) the other slots collapse and only the poster remains.
+
+### ProjectMark
+- An ink rounded tile (120 grid, `rx` 30) with a cream line glyph: cart, quiz, lock, chart, neural, atom or shop. The glyph paths live in `src/data/marks.ts` and are shared with the scene's canvas. They are provisional art.
+
+## Motion
+
+- `--ease-out` `cubic-bezier(0.23, 1, 0.32, 1)` for all UI. `--ease-in-out` is reserved for the scene. No ease-in on UI.
+- `--dur-press` 120ms (`scale(0.97)`), `--dur-ui` 200ms (colour and background), `--dur-reveal` 560ms. Reveals (`[data-reveal]`) rise 18px with a 60ms stagger via `--i`.
+- Lenis smooth scroll drives GSAP ScrollTrigger. Anchor links scroll with an ease-out quart over 1.3s.
+- Native view transitions between pages run for 260ms, and case titles morph from card to page.
+- **Reduced motion:** content shows immediately, Lenis is off, the marquee and pulses stop, cases become a list and the scene jumps straight to each pose.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** put ink text on tape orange and board; invert (board on ink) for the Stack section.
-- **Do** keep every surface square and bounded by a 2-4px ink rule.
-- **Do** use Big Shoulders uppercase for every heading, mono only for data labels and chips.
-- **Do** end a section with the perforated seam coloring the section above into the one below (`--seam` set to the upper color).
+- **Do** keep cream as the floor and alternate sand and ink sheets, each one overlapping the previous with rounded top corners.
+- **Do** use `accent-strong` for any terracotta that carries text or acts as a control, and plain `accent` only for shapes.
+- **Do** use Bricolage Grotesque in sentence case for headings and JetBrains Mono only for data and chips.
 - **Do** gate hover effects behind `(hover: hover) and (pointer: fine)` and give every press `scale(0.97)` at 120ms.
-- **Do** keep content readable without WebGL and with reduced motion.
-- **Do** print status the way a label printer would: stepped line reveals, not toast or alert components.
+- **Do** let sections drive the 3D window through slot attributes rather than hard-coding positions in `scene.ts`.
+- **Do** keep content readable without WebGL, without JavaScript (hidden states only under `.js`) and with reduced motion.
+- **Do** print form feedback as short log lines, not toasts or alerts.
 
 ### Don't:
-- **Don't** use dark-mode neon, glass cards, gradient text or rounded corners.
-- **Don't** use film blue as a background field or for headings.
-- **Don't** use offset hard shadows or colored glows; the only shadow is the soft paper-on-bench drop.
-- **Don't** put white or board text on tape orange.
+- **Don't** use dark-mode neon, glass cards, gradient text or a terminal aesthetic.
+- **Don't** bring back anything from "Despacho": tape-orange fields, condensed uppercase type, zero radius, thick ink borders, barcodes or thermal-print steps.
+- **Don't** add a second accent colour or use olive as decoration.
+- **Don't** use hard offset shadows or coloured glows.
 - **Don't** set prose or headings in the mono face.
-- **Don't** treat the current provisional ProjectMark stamps and covers as final art.
+- **Don't** treat the provisional `ProjectMark` icons and covers as final art.

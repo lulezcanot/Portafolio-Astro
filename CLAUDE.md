@@ -25,8 +25,8 @@ Playwright reutiliza el servidor en :4321 si ya está corriendo; si no, levanta 
 ## Arquitectura
 
 ### Fuentes de datos
-- `src/data/profile.ts`: única fuente de datos personales (perfil, experiencia, trayectoria, habilidades, marquee, redes). Los componentes leen de aquí; no escribir datos a mano en los `.astro`.
-- `src/content/projects/*.md`: colección `projects` (esquema en `src/content.config.ts`). `order` define el orden. Cada archivo genera una tarjeta en `Projects.astro` y una página `/proyectos/[slug]` vía `getStaticPaths`.
+- `src/data/profile.ts`: única fuente de datos personales (perfil, experiencia, trayectoria, habilidades, marquee, redes). Los componentes leen de aquí; no escribir datos a mano en los `.astro`. `Timeline.astro` agrupa `experience` por `company` (entradas seguidas de la misma empresa = un bloque; `context` de la primera entrada se muestra bajo el nombre).
+- `src/content/projects/*.md`: colección `projects` (esquema en `src/content.config.ts`). `order` define el orden. Cada archivo genera una tarjeta en `Projects.astro` y una página `/proyectos/[slug]` vía `getStaticPaths`. Enlaces: `links.repo`, `links.demo` o `links.sites` (lista `{label, url}` para casos con varios sitios en vivo; en la tarjeta oculta la línea de stack del pie para que quepan). El markdown del cuerpo se estila con `.prose :global(...)` en `[slug].astro`.
 - `src/data/marks.ts`: íconos de los casos en una malla de 120x120, compartidos por `ProjectMark.astro` (SVG) y `scene.ts` (Path2D en canvas). Para añadir un ícono hay que tocar `MarkKind`, `marks` y el `z.enum` de `mark` en `content.config.ts`.
 
 ### Arranque de scripts
@@ -42,7 +42,7 @@ Acoplamientos que hay que mantener:
 - Las tarjetas de `Projects.astro` exponen `data-card`, `data-title`, `data-mark`, `data-year` y `data-stack` (separado por `|`); la escena los lee para pintar la pantalla del caso. `motion.ts` actualiza `data-case` y `data-ry` del hueco `casos` mientras avanza la pila.
 - `contact.ts` emite `mensaje:enviado` y `mensaje:reabrir` en `window`; la escena junta las placas en la pantalla `sent` y las vuelve a abrir.
 - Los colores y fuentes del objeto `C` de `scene.ts` se sobrescriben al iniciar con los tokens de `global.css`: la paleta se cambia en el CSS.
-- La pila fijada de casos solo existe con `min-width: 901px`, `min-height: 600px` y sin movimiento reducido (`gsap.matchMedia`); fuera de eso las tarjetas son una lista con `data-reveal`. Estos cortes están repetidos en el CSS de `Projects.astro`.
+- La pila fijada de casos solo existe con `min-width: 901px`, `min-height: 600px` y sin movimiento reducido (`gsap.matchMedia`); fuera de eso las tarjetas son una lista con `data-reveal`. Estos cortes están repetidos en el CSS de `Projects.astro`. En modo fijado `motion.ts` pone `--card-h` (altura de la tarjeta más alta) para que todas midan igual; si no, la siguiente tarjeta (al 108% de su propia altura) tapa el pie de una activa más alta. Al añadir o alargar un caso, revisar con `node tests/shoot.mjs` que ninguna tarjeta desborde a 1366x768.
 
 ### Formulario de contacto
 El navegador hace POST directo a Web3Forms con `PUBLIC_WEB3FORMS_KEY` (pública por diseño; copiar `.env.example` a `.env` y reiniciar el dev server). Sin clave, el formulario avisa y deja el correo visible. El campo oculto `company` es un honeypot que finge éxito sin enviar. Hay límite de 3 envíos cada 10 minutos en `localStorage`. Los mensajes se imprimen como líneas en `[data-log]` con `data-tone` (`info|ok|error`), no como alertas.
@@ -55,16 +55,16 @@ El navegador hace POST directo a Web3Forms con `PUBLIC_WEB3FORMS_KEY` (pública 
 
 ## Reglas del producto (de PRODUCT.md)
 - Solo español neutro-peruano, en primera persona y sin hype.
-- Solo hechos del CV (`Cv-Lezcano Tirado Luis.pdf`) y de GitHub (lulezcanot). No inventar testimonios, métricas, clientes, certificaciones ni idiomas. No publicar el teléfono. Lo que falta se marca como pendiente.
+- Solo hechos del CV (`CV_Lezcano Tirado Luis.pdf`, copiado a `public/cv-luis-lezcano-tirado.pdf`), de GitHub (lulezcanot) y de los proyectos freelance. No inventar testimonios, métricas ni certificaciones. No publicar el teléfono en la web. Lo que falta se marca como pendiente.
+- **Nunca nombrar las marcas de clientes de la consultora** (tiendas VTEX): describirlas por rubro amplio y tipo de trabajo, sin rasgos que las identifiquen. Los trabajos freelance (Pizzería San Remo, Savia Lounge) sí se nombran y enlazan, pero sin enlazar su código.
 - El contenido tiene que leerse sin WebGL, sin JS y con `prefers-reduced-motion`; cada efecto de movimiento tiene su camino reducido y hay tests que lo comprueban.
 - Los íconos de `ProjectMark` y las portadas son material provisional, pensado para reemplazarse por capturas reales.
 - Las imágenes derivadas de un original llevan al lado un `.json` que documenta su procedencia (ej. `src/assets/img/luis-recorte.webp.json`).
 
 ## Documentos de diseño
-- **`DESIGN.md` está desactualizado**: describe el mundo anterior "Despacho" (cinta naranja, Big Shoulders, radio 0), que ahora es una anti-referencia explícita. La dirección vigente, "Taller de capas" (paleta Arcilla y crema, hojas apiladas, ventana 3D en capas), está en `.impeccable/surfaces/src-pages-index-astro.md` y en los tokens de `global.css`.
-- `PRODUCT.md` sí está vigente (audiencias, restricciones, principios).
+- `DESIGN.md` (y su espejo `.impeccable/design.json`) describe la dirección vigente, "Taller de capas": paleta Arcilla y crema, hojas apiladas con esquinas superiores redondeadas, terracota como único acento y la ventana 3D en capas. El mundo anterior "Despacho" (cinta naranja, mayúsculas condensadas, radio 0) es anti-referencia. Si cambias tokens o componentes, actualiza ambos archivos.
+- `PRODUCT.md`: audiencias, restricciones y principios. `.impeccable/surfaces/src-pages-index-astro.md`: contrato de dirección de la página principal.
 
 ## Pendientes conocidos (de README.md)
 - `site` está comentado en `astro.config.mjs`: hasta definir el dominio no se generan `canonical` ni `og:url`.
-- Falta verificar cuál URL de LinkedIn resuelve (`/in/luis-lezcano-tirado-66b4b5285/` vs `/in/luis-lezcano-tirado/`).
 - No hay imagen Open Graph.

@@ -1,5 +1,13 @@
 ---
-import { experience, timeline } from '../data/profile';
+import { experience, timeline, type Experience } from '../data/profile';
+
+// Un bloque por empresa, en el orden en que aparecen en profile.ts
+const groups: { company: string; context?: string; roles: Experience[] }[] = [];
+for (const e of experience) {
+  const last = groups.at(-1);
+  if (last?.company === e.company) last.roles.push(e);
+  else groups.push({ company: e.company, context: e.context, roles: [e] });
+}
 ---
 
 <section class="path sheet" id="trayectoria">
@@ -8,24 +16,31 @@ import { experience, timeline } from '../data/profile';
 
     <div class="path__grid">
       <div class="work">
-        <h3 class="work__company">Consultora Transformación Digital S.A.C.</h3>
-        <ol class="work__roles">
-          {
-            experience.map((e, i) => (
-              <li class="role" data-reveal style={`--i:${i}`}>
-                <p class="role__when data">
-                  {e.from} – {e.to}
-                </p>
-                <p class="role__name">{e.role}</p>
-                <ul class="role__points">
-                  {e.points.map((p) => (
-                    <li>{p}</li>
-                  ))}
-                </ul>
-              </li>
-            ))
-          }
-        </ol>
+        {
+          groups.map((g) => (
+            <div class="work__group">
+              <h3 class="work__company">
+                {g.company}
+                {g.context && <span class="work__context">{g.context}</span>}
+              </h3>
+              <ol class="work__roles">
+                {g.roles.map((e, i) => (
+                  <li class="role" data-reveal style={`--i:${i}`}>
+                    <p class="role__when data">
+                      {e.from} – {e.to}
+                    </p>
+                    <p class="role__name">{e.role}</p>
+                    <ul class="role__points">
+                      {e.points.map((p) => (
+                        <li>{p}</li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))
+        }
       </div>
 
       <ol class="track" data-track aria-label="Línea de tiempo">
@@ -71,6 +86,19 @@ import { experience, timeline } from '../data/profile';
     letter-spacing: -0.025em;
     padding-bottom: 1rem;
     border-bottom: 1px solid var(--line-strong);
+  }
+  .work__group + .work__group {
+    margin-top: clamp(2.2rem, 5vw, 3.2rem);
+  }
+  .work__context {
+    display: block;
+    margin-top: 0.4rem;
+    font-family: var(--font-body), system-ui, sans-serif;
+    font-size: var(--step-0);
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.4;
+    color: var(--ink-soft);
   }
   .role {
     padding: 1.4rem 0 1.6rem;

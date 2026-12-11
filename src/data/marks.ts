@@ -1,7 +1,7 @@
 // Íconos de los casos, dibujados en una malla de 120x120. Los usan ProjectMark.astro (SVG)
 // y scene.ts (Path2D en canvas), así que viven en un solo lugar. Material provisional:
 // cámbialos por capturas reales cuando las tengas.
-export type MarkKind = 'cart' | 'quiz' | 'lock' | 'chart' | 'neural' | 'atom';
+export type MarkKind = 'cart' | 'quiz' | 'lock' | 'chart' | 'neural' | 'atom' | 'shop';
 
 export type MarkShape = {
   d: string;
@@ -45,4 +45,11 @@ export const marks: Record<MarkKind, MarkShape[]> = {
     dot(73, 70, 3.5),
   ],
   atom: [orbit(0), orbit(60), orbit(120), dot(60, 62, 3.4)],
+  // Fachada de un negocio: toldo con festón, muros y puerta
+  shop: [
+    { mode: 'stroke', d: 'M44 46h32l4 10H40z' },
+    { mode: 'stroke', d: 'M40 56a5 5 0 0 0 10 0a5 5 0 0 0 10 0a5 5 0 0 0 10 0a5 5 0 0 0 10 0' },
+    { mode: 'stroke', d: 'M44 62v16h32V62' },
+    { mode: 'stroke', d: 'M56 78V68h8v10' },
+  ],
 };

@@ -41,7 +41,20 @@ test.describe('portafolio', () => {
     await page.goto('/proyectos/tiendas-vtex-io/');
     await expect(page.getByRole('heading', { level: 1, name: 'Tiendas VTEX IO' })).toBeVisible();
     await page.getByRole('link', { name: /Siguiente caso/ }).click();
-    await expect(page).toHaveURL(/\/proyectos\/quiz-ruta-aprendizaje\//);
+    await expect(page).toHaveURL(/\/proyectos\/trabajos-freelance\//);
+  });
+
+  test('el caso freelance enlaza a los dos sitios en vivo', async ({ page }) => {
+    await page.goto('/proyectos/trabajos-freelance/');
+    await expect(page.getByRole('heading', { level: 1, name: 'Trabajos freelance' })).toBeVisible();
+    for (const [name, url] of [
+      ['Ver Pizzería San Remo', 'https://san-remo-two.vercel.app/'],
+      ['Ver Savia Lounge', 'https://savialounge.vercel.app/'],
+    ]) {
+      const link = page.getByRole('link', { name: new RegExp(name) });
+      await expect(link).toHaveAttribute('href', url);
+      await expect(link).toHaveAttribute('target', '_blank');
+    }
   });
 
   test('una dirección inexistente muestra la 404', async ({ page }) => {

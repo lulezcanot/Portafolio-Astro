@@ -1,39 +1,41 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-18T00:00:00Z",
+  "generatedAt": "2026-12-10T00:00:00Z",
   "title": "Design System: Portafolio Luis Lezcano Tirado",
   "extensions": {
     "colorMeta": {
-      "tape": { "role": "primary", "displayName": "Packing Tape Orange", "canonical": "#ff5a1f", "tonalRamp": ["#3d1204", "#6b2008", "#9a300c", "#c94010", "#ff5a1f", "#ff8758", "#ffb594", "#ffe0d3"] },
-      "tape-deep": { "role": "primary", "displayName": "Tape Deep", "canonical": "#e8430b", "tonalRamp": ["#3a1003", "#661c07", "#932a0a", "#c0370b", "#e8430b", "#f2764a", "#f8a98a", "#fcdccf"] },
-      "film": { "role": "secondary", "displayName": "Pallet-Film Blue", "canonical": "#2f5bff", "tonalRamp": ["#0a1544", "#112375", "#1a3aa8", "#234ad8", "#2f5bff", "#6b8aff", "#a6bbff", "#dbe3ff"] },
-      "film-light": { "role": "secondary", "displayName": "Film Light", "canonical": "#8aa4ff", "tonalRamp": ["#10194a", "#1f2f85", "#3a54c2", "#5f7ee8", "#8aa4ff", "#a9bcff", "#c9d6ff", "#e8edff"] },
-      "board": { "role": "neutral", "displayName": "Die-Cut Board", "canonical": "#f3f2ec", "tonalRamp": ["#2a2927", "#4a4944", "#6e6c64", "#948f84", "#b8b5a8", "#d9d7cd", "#ebe9df", "#f3f2ec"] },
-      "ink": { "role": "neutral", "displayName": "Thermal Ink", "canonical": "#111111", "tonalRamp": ["#111111", "#1c1c1b", "#2a2927", "#454441", "#666562", "#8a8985", "#b3b2ae", "#dad9d5"] }
+      "accent": { "role": "primary", "displayName": "Terracotta", "canonical": "#c8532b", "tonalRamp": ["#3b1609", "#62240f", "#8a3416", "#b04520", "#c8532b", "#d97b58", "#e8a88d", "#f6d9cc"] },
+      "accent-strong": { "role": "primary", "displayName": "Terracotta Strong", "canonical": "#a63f18", "tonalRamp": ["#2f1106", "#4f1c0a", "#702810", "#8c3314", "#a63f18", "#c4684a", "#dc9a82", "#f1d0c3"] },
+      "olive": { "role": "secondary", "displayName": "Olive", "canonical": "#6b7a5e", "tonalRamp": ["#1d211a", "#30372b", "#45503d", "#59664e", "#6b7a5e", "#8c9981", "#b3bca9", "#dde2d6"] },
+      "bg": { "role": "neutral", "displayName": "Cream", "canonical": "#f4efe6", "tonalRamp": ["#2b2822", "#4a453c", "#6e675a", "#948b7b", "#b8ae9c", "#d6cdbb", "#e9e2d4", "#f4efe6"] },
+      "sand": { "role": "neutral", "displayName": "Sand", "canonical": "#e9e2d4", "tonalRamp": ["#2a2720", "#47433a", "#6a6457", "#8f8778", "#b4aa98", "#ddd3c0", "#e9e2d4", "#f5f1e9"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#1d1a16", "tonalRamp": ["#1d1a16", "#2c2823", "#3d3831", "#5a5248", "#7a7266", "#9d9588", "#c4bdb1", "#e6e1d8"] }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Hero name, Casos and Hablemos titles, marquee. Big Shoulders 900 uppercase." },
-      "headline": { "displayName": "Headline", "purpose": "Stack title and pinned Casos title on desktop." },
-      "title": { "displayName": "Title", "purpose": "Hero facts, index rows, group names, buttons, recipient line." },
-      "body": { "displayName": "Body", "purpose": "Archivo 500 summaries and prose." },
-      "label": { "displayName": "Label", "purpose": "B612 Mono for data only: bars, field labels, chips, status." }
+      "display": { "displayName": "Display", "purpose": "Hero name only. Bricolage Grotesque 700, sentence case, -0.03em." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles (Casos, Trayectoria, Stack, Hablemos) and the Sobre mí statement." },
+      "title": { "displayName": "Title", "purpose": "Role names, case titles, company names, timeline years, recipient line, buttons." },
+      "body": { "displayName": "Body", "purpose": "Archivo 400 summaries and prose; 62ch measure." },
+      "label": { "displayName": "Label", "purpose": "JetBrains Mono for data only: card bars, dates, chips, stack meta." }
     },
     "shadows": [
-      { "name": "paper-nav", "value": "0 6px 18px -8px rgb(17 17 17 / 0.45)", "purpose": "Floating nav strip." },
-      { "name": "paper-ticket", "value": "0 18px 34px -22px rgb(17 17 17 / 0.7)", "purpose": "Ticket lying on the orange field." },
-      { "name": "paper-slip", "value": "0 22px 40px -26px rgb(17 17 17 / 0.8)", "purpose": "Contact slip." }
+      { "name": "shadow-sheet", "value": "0 -16px 36px -20px rgb(29 26 22 / 0.3)", "purpose": "Each section sheet casting up onto the previous one." },
+      { "name": "shadow-card", "value": "0 1px 2px rgb(29 26 22 / 0.06), 0 18px 36px -22px rgb(29 26 22 / 0.4)", "purpose": "Case cards and the contact panel." },
+      { "name": "shadow-float", "value": "0 2px 6px rgb(29 26 22 / 0.08), 0 20px 40px -20px rgb(29 26 22 / 0.45)", "purpose": "Nav pill, mobile menu sheet and scene layer tags." }
     ],
     "motion": [
       { "name": "ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "All UI motion; no ease-in." },
-      { "name": "ease-in-out", "value": "cubic-bezier(0.77, 0, 0.175, 1)", "purpose": "Defined for scene transitions." },
+      { "name": "ease-in-out", "value": "cubic-bezier(0.77, 0, 0.175, 1)", "purpose": "Reserved for scene transitions." },
       { "name": "dur-press", "value": "120ms", "purpose": "Press scale 0.97." },
-      { "name": "dur-ui", "value": "200ms", "purpose": "Hover, color, underline transitions." },
+      { "name": "dur-ui", "value": "200ms", "purpose": "Hover, colour and background transitions." },
       { "name": "dur-reveal", "value": "560ms", "purpose": "Scroll reveals, 18px rise, 60ms stagger." },
-      { "name": "print-steps", "value": "steps(16, end) 780ms", "purpose": "Ticket body thermal-print reveal." },
-      { "name": "log-steps", "value": "steps(12, end) 360ms", "purpose": "Form status lines." }
+      { "name": "card-settle", "value": "420ms", "purpose": "Active case card body settling layer by layer, 50ms stagger." },
+      { "name": "log-line", "value": "360ms", "purpose": "Form feedback lines rising in." },
+      { "name": "view-transition", "value": "260ms", "purpose": "Native page transitions; case titles morph card to page." }
     ],
     "breakpoints": [
       { "name": "stack-single", "value": "560px" },
+      { "name": "portrait-stack", "value": "600px" },
       { "name": "nav-fold", "value": "820px" },
       { "name": "collapse", "value": "900px" },
       { "name": "pin-min-height", "value": "600px" }
@@ -41,89 +43,89 @@
   },
   "components": [
     {
-      "name": "Tape Button",
+      "name": "Primary Button",
       "kind": "button",
-      "refersTo": "tape-button",
-      "description": "Primary action: ink block with a diagonal tape-stripe edge.",
-      "html": "<a class=\"ds-tape-btn\" href=\"#\">Ver casos</a>",
-      "css": ".ds-tape-btn{position:relative;display:inline-flex;align-items:center;padding:1rem 1.6rem 1.35rem;background:var(--ink,#111);color:var(--board,#f3f2ec);text-decoration:none;font-family:var(--font-display),'Arial Narrow',sans-serif;font-weight:900;text-transform:uppercase;font-size:1.65rem;line-height:1;letter-spacing:.02em;transition:transform 120ms cubic-bezier(.23,1,.32,1),background-color 200ms cubic-bezier(.23,1,.32,1),color 200ms cubic-bezier(.23,1,.32,1)}.ds-tape-btn::after{content:'';position:absolute;inset:auto 0 0 0;height:.4rem;background:repeating-linear-gradient(135deg,var(--tape,#ff5a1f) 0 4px,var(--ink,#111) 4px 8px)}.ds-tape-btn:hover{background:var(--board,#f3f2ec);color:var(--ink,#111);outline:3px solid var(--ink,#111);outline-offset:-3px}.ds-tape-btn:focus-visible{outline:3px solid var(--ink,#111);outline-offset:3px}.ds-tape-btn:active{transform:scale(.97)}"
+      "refersTo": "button-primary",
+      "description": "Ink pill with cream text; turns terracotta-strong on hover, scales to 0.97 on press.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Ver casos</a> <a class=\"ds-btn ds-btn-ghost\" href=\"#\">Todos los casos</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:.6rem;padding:.8rem 1.4rem;border:1px solid transparent;border-radius:999px;background:var(--ink,#1d1a16);color:var(--bg,#f4efe6);font-family:var(--font-display),system-ui,sans-serif;font-weight:700;font-size:1.05rem;line-height:1.2;letter-spacing:-.01em;text-decoration:none;transition:transform 120ms cubic-bezier(.23,1,.32,1),background-color 200ms cubic-bezier(.23,1,.32,1),color 200ms cubic-bezier(.23,1,.32,1)}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:2px solid var(--accent-strong,#a63f18);outline-offset:3px}.ds-btn-ghost{background:transparent;color:var(--ink,#1d1a16);border-color:rgb(29 26 22/.3)}@media (hover:hover) and (pointer:fine){.ds-btn:hover{background:var(--accent-strong,#a63f18);color:var(--surface,#fbf8f2)}.ds-btn-ghost:hover{background:var(--sand,#e9e2d4);color:var(--ink,#1d1a16)}}"
     },
     {
-      "name": "Nav Strip",
+      "name": "Nav Pill",
       "kind": "nav",
-      "refersTo": "nav-cv-cell",
-      "description": "Floating board strip with ink mark, links and a tape-orange CV cell.",
-      "html": "<header class=\"ds-nav\"><a class=\"ds-nav-brand\" href=\"#\"><span class=\"ds-nav-mark\">LLT</span>Luis Lezcano</a><a class=\"ds-nav-link\" href=\"#\">Casos</a><a class=\"ds-nav-link\" href=\"#\">Contacto</a><a class=\"ds-nav-cv\" href=\"#\">CV</a></header>",
-      "css": ".ds-nav{display:flex;align-items:stretch;background:var(--board,#f3f2ec);border:2px solid var(--ink,#111);box-shadow:0 6px 18px -8px rgb(17 17 17/.45);color:var(--ink,#111)}.ds-nav-brand{display:flex;align-items:center;gap:.7rem;padding:.35rem .9rem .35rem .35rem;margin-right:auto;text-decoration:none;font-family:var(--font-display),sans-serif;font-weight:800;text-transform:uppercase;font-size:1.1rem;color:inherit}.ds-nav-mark{background:var(--ink,#111);color:var(--board,#f3f2ec);padding:.2rem .55rem;font-weight:900;letter-spacing:.04em}.ds-nav-link,.ds-nav-cv{display:flex;align-items:center;padding:.6rem 1rem;font-weight:700;font-size:.95rem;text-decoration:none;color:inherit;transition:background-color 200ms cubic-bezier(.23,1,.32,1),color 200ms cubic-bezier(.23,1,.32,1)}.ds-nav-link:hover{text-decoration:underline;text-decoration-color:var(--tape,#ff5a1f);text-decoration-thickness:3px}.ds-nav-cv{background:var(--tape,#ff5a1f);font-family:var(--font-label),monospace;font-size:.85rem;letter-spacing:.1em}.ds-nav-cv:hover{background:var(--ink,#111);color:var(--board,#f3f2ec)}.ds-nav a:focus-visible{outline:3px solid var(--ink,#111);outline-offset:-3px}"
+      "refersTo": "nav-pill",
+      "description": "Floating surface pill with an ink mark, sand-filled current link and a terracotta CV pill.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-nav-brand\" href=\"#\"><span class=\"ds-nav-mark\">LLT</span>Luis Lezcano</a><a class=\"ds-nav-link\" href=\"#\" aria-current=\"true\">Casos</a><a class=\"ds-nav-link\" href=\"#\">Contacto</a><a class=\"ds-nav-cv\" href=\"#\">CV</a></header>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:.4rem;padding:.4rem;background:var(--surface,#fbf8f2);border:1px solid rgb(29 26 22/.14);border-radius:999px;box-shadow:0 2px 6px rgb(29 26 22/.08),0 20px 40px -20px rgb(29 26 22/.45);color:var(--ink,#1d1a16)}.ds-nav-brand{display:flex;align-items:center;gap:.65rem;padding-right:.8rem;margin-right:auto;text-decoration:none;color:inherit;font-family:var(--font-display),system-ui,sans-serif;font-weight:700}.ds-nav-mark{background:var(--ink,#1d1a16);color:var(--bg,#f4efe6);padding:.45rem .6rem;border-radius:999px;font-weight:800;font-size:.95rem;line-height:1}.ds-nav-link,.ds-nav-cv{padding:.55rem .95rem;border-radius:999px;text-decoration:none;color:inherit;font-size:.92rem;font-weight:600;line-height:1;transition:background-color 200ms cubic-bezier(.23,1,.32,1)}.ds-nav-link[aria-current='true'],.ds-nav-link:hover{background:var(--sand,#e9e2d4)}.ds-nav-cv{background:var(--accent-strong,#a63f18);color:var(--surface,#fbf8f2)}"
     },
     {
-      "name": "Case Ticket",
+      "name": "Case Card",
       "kind": "card",
-      "refersTo": "ticket",
-      "description": "Board label with ink header bar, display title, dashed field rows and stack chips.",
-      "html": "<article class=\"ds-ticket\"><header class=\"ds-ticket-bar\"><span>Bulto 1/3</span><span>2025</span></header><div class=\"ds-ticket-body\"><h3>Nombre del caso</h3><p>Resumen breve del trabajo.</p><dl><div><dt>Rol</dt><dd>Full Stack</dd></div></dl><ul><li>VTEX IO</li><li>React</li></ul></div></article>",
-      "css": ".ds-ticket{background:var(--board,#f3f2ec);color:var(--ink,#111);border:3px solid var(--ink,#111);box-shadow:0 18px 34px -22px rgb(17 17 17/.7);max-width:34rem}.ds-ticket-bar{display:flex;justify-content:space-between;padding:.5rem 1rem;background:var(--ink,#111);color:var(--board,#f3f2ec);font-family:var(--font-label),monospace;font-size:.85rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.ds-ticket-body{padding:1.5rem;display:grid;gap:1rem}.ds-ticket h3{margin:0;font-family:var(--font-display),sans-serif;font-weight:900;text-transform:uppercase;font-size:2.6rem;line-height:.9}.ds-ticket p{margin:0}.ds-ticket dl{margin:0;border-top:2px solid var(--ink,#111)}.ds-ticket dl div{padding:.55rem 0;border-bottom:1px dashed var(--ink,#111)}.ds-ticket dt{font-family:var(--font-label),monospace;font-size:.8rem;text-transform:uppercase;opacity:.7}.ds-ticket dd{margin:0;font-weight:700}.ds-ticket ul{display:flex;gap:.4rem;margin:0;padding:0;list-style:none}.ds-ticket li{padding:.2rem .55rem;border:2px solid var(--ink,#111);font-family:var(--font-label),monospace;font-size:.8rem;font-weight:700;text-transform:uppercase}"
+      "refersTo": "case-card",
+      "description": "Surface card with a sand mono bar, display title, field list, technology chips and a pill footer action.",
+      "html": "<article class=\"ds-card\"><header class=\"ds-card-bar\"><span>Caso 01 / 07</span><span>2026</span></header><div class=\"ds-card-body\"><h3>Nombre del caso</h3><p>Resumen breve del trabajo.</p><dl><div><dt>Rol</dt><dd>Desarrollo completo</dd></div></dl><ul><li>Astro</li><li>TypeScript</li></ul></div></article>",
+      "css": ".ds-card{background:var(--surface,#fbf8f2);color:var(--ink,#1d1a16);border:1px solid rgb(29 26 22/.14);border-radius:22px;box-shadow:0 1px 2px rgb(29 26 22/.06),0 18px 36px -22px rgb(29 26 22/.4);max-width:36rem;overflow:hidden}.ds-card-bar{display:flex;justify-content:space-between;padding:.7rem 1.4rem;background:var(--sand,#e9e2d4);color:var(--ink-soft,#5a5248);font-family:var(--font-label),monospace;font-size:.85rem}.ds-card-body{padding:1.4rem;display:grid;gap:1rem}.ds-card h3{margin:0;font-family:var(--font-display),system-ui,sans-serif;font-weight:700;letter-spacing:-.03em;font-size:2.2rem;line-height:1}.ds-card p{margin:0;color:var(--ink-soft,#5a5248)}.ds-card dl{margin:0;border-top:1px solid rgb(29 26 22/.14)}.ds-card dl div{padding:.6rem 0;border-bottom:1px solid rgb(29 26 22/.14)}.ds-card dt{font-size:.85rem;font-weight:600;color:var(--ink-soft,#5a5248)}.ds-card dd{margin:0;font-weight:600}.ds-card ul{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}.ds-card li{padding:.2rem .6rem;border:1px solid rgb(29 26 22/.3);border-radius:999px;font-family:var(--font-label),monospace;font-size:.78rem}"
     },
     {
-      "name": "Stack Chip",
+      "name": "Chip",
       "kind": "chip",
-      "refersTo": "chip-stack",
-      "description": "Square mono chip with 2px ink border; filled ink when selected as a radio option.",
-      "html": "<span class=\"ds-chip\">React</span> <span class=\"ds-chip ds-chip-on\">Una oportunidad</span>",
-      "css": ".ds-chip{display:inline-block;padding:.2rem .55rem;border:2px solid var(--ink,#111);color:var(--ink,#111);font-family:var(--font-label),monospace;font-size:.8rem;font-weight:700;text-transform:uppercase;transition:background-color 200ms cubic-bezier(.23,1,.32,1),color 200ms cubic-bezier(.23,1,.32,1)}.ds-chip-on{background:var(--ink,#111);color:var(--board,#f3f2ec)}"
+      "refersTo": "chip",
+      "description": "Mono pill with a 1px strong line border and no fill; used for technologies and quick facts.",
+      "html": "<span class=\"ds-chip\">React</span> <span class=\"ds-chip\">Inglés avanzado</span>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;padding:.2rem .6rem;border:1px solid rgb(29 26 22/.3);border-radius:999px;color:var(--ink,#1d1a16);font-family:var(--font-label),monospace;font-size:.78rem;line-height:1.5}"
     },
     {
-      "name": "Label Field",
+      "name": "Field",
       "kind": "input",
       "refersTo": "field-input",
-      "description": "Mono label over a transparent 2px ink box; focus adds a tape underline.",
+      "description": "Cream input with a 12px radius; focus adds a terracotta border and a soft wash ring.",
       "html": "<div class=\"ds-field\"><label for=\"ds-n\">Tu nombre</label><input id=\"ds-n\" type=\"text\"></div>",
-      "css": ".ds-field{display:grid;gap:.3rem;max-width:22rem}.ds-field label{font-family:var(--font-label),monospace;font-size:.8rem;text-transform:uppercase;letter-spacing:.02em;opacity:.7}.ds-field input{width:100%;padding:.7rem .8rem;background:transparent;border:2px solid var(--ink,#111);border-radius:0;font:inherit;font-weight:500;color:var(--ink,#111);transition:background-color 200ms cubic-bezier(.23,1,.32,1),box-shadow 200ms cubic-bezier(.23,1,.32,1)}.ds-field input:focus{outline:none;background:#fff;box-shadow:inset 0 -5px 0 var(--tape,#ff5a1f)}.ds-field input[aria-invalid='true']{border-color:#b3260f;background:#fff4f0}"
+      "css": ".ds-field{display:grid;gap:.35rem;max-width:22rem}.ds-field label{font-size:.85rem;font-weight:600;color:var(--ink-soft,#5a5248)}.ds-field input{width:100%;padding:.7rem .85rem;background:var(--bg,#f4efe6);border:1px solid rgb(29 26 22/.3);border-radius:12px;font:inherit;font-weight:500;color:var(--ink,#1d1a16);caret-color:var(--accent-strong,#a63f18);transition:background-color 200ms cubic-bezier(.23,1,.32,1),border-color 200ms cubic-bezier(.23,1,.32,1),box-shadow 200ms cubic-bezier(.23,1,.32,1)}.ds-field input:focus{outline:none;background:var(--surface,#fbf8f2);border-color:var(--accent-strong,#a63f18);box-shadow:0 0 0 3px var(--accent-wash,#f1d3c2)}.ds-field input[aria-invalid='true']{border-color:var(--error,#a3200c);background:var(--error-wash,#fbe9e3)}"
     },
     {
-      "name": "Status Badge",
+      "name": "Status Chip",
       "kind": "custom",
-      "refersTo": "status-badge",
-      "description": "Availability badge: board label with a pulsing film-blue dot.",
+      "refersTo": "status-chip",
+      "description": "Availability pill on surface with a pulsing olive dot.",
       "html": "<p class=\"ds-status\"><span class=\"ds-dot\"></span>Abierto a oportunidades</p>",
-      "css": ".ds-status{display:inline-flex;align-items:center;gap:.6rem;margin:0;padding:.45rem .8rem;background:var(--board,#f3f2ec);border:2px solid var(--ink,#111);color:var(--ink,#111);font-family:var(--font-label),monospace;font-size:.85rem;font-weight:700;text-transform:uppercase}.ds-dot{width:.7rem;height:.7rem;border-radius:50%;background:var(--film,#2f5bff);animation:ds-pulse 2.2s cubic-bezier(.23,1,.32,1) infinite}@keyframes ds-pulse{0%{box-shadow:0 0 0 0 rgb(47 91 255/.55)}70%,100%{box-shadow:0 0 0 .6rem rgb(47 91 255/0)}}@media (prefers-reduced-motion:reduce){.ds-dot{animation:none}}"
+      "css": ".ds-status{display:inline-flex;align-items:center;gap:.6rem;margin:0;padding:.4rem .95rem .4rem .75rem;background:var(--surface,#fbf8f2);border:1px solid rgb(29 26 22/.14);border-radius:999px;color:var(--ink,#1d1a16);font-weight:600;font-size:.92rem;line-height:1.2}.ds-dot{width:.6rem;height:.6rem;border-radius:50%;background:var(--olive,#6b7a5e);animation:ds-pulse 2.4s cubic-bezier(.23,1,.32,1) infinite}@keyframes ds-pulse{0%{box-shadow:0 0 0 0 rgb(107 122 94/.55)}70%,100%{box-shadow:0 0 0 .55rem rgb(107 122 94/0)}}@media (prefers-reduced-motion:reduce){.ds-dot{animation:none}}"
     }
   ],
   "narrative": {
-    "northStar": "Despacho",
-    "overview": "The site is the packing bench of an online store. A tape-orange field is the committed ground; die-cut board labels, thermal-ink type and a single pallet-film blue sit on it as the objects of the bench. A persistent WebGL box (Three.js, orthographic) lies flat, folds, closes and seals as the visitor scrolls, driven by the [data-box] slots in each section. Everything else is label, ticket, barcode and perforation: the page reads as a shipment being prepared.\n\nThe system is flat, hard-edged and ruled. Depth comes from 2-4px ink borders, black bars on white cards, and a dark perforated seam, never from rounding or glass. Density is generous at display scale and tight at data scale. The system rejects the dark neon developer portfolio and the glass card.",
+    "northStar": "Taller de capas",
+    "overview": "Luis builds interfaces in layers: structure, styles, components, screen. The site is that interface being assembled and pulled apart in front of the visitor. A warm cream floor holds rounded sheets that stack over each other as you scroll, and one persistent object carries the story: a Three.js browser window split into four plates (HTML, CSS, React, UI). Each section tells it how to pose through [data-stage] slots. It sits assembled in the hero, explodes with layer tags in Sobre mí, shows the active case in Casos and paints a mini form in Contacto. Sending the form flattens the plates into one that reads \"Mensaje enviado\".\n\nThe system is warm, soft-edged and quiet. Depth comes from stacked sheets with rounded top corners and long low-contrast shadows, never from glass, neon or hard offsets. Terracotta is the single accent. The previous \"Despacho\" direction (tape-orange field, condensed uppercase, zero radius) is an explicit anti-reference.",
     "keyCharacteristics": [
-      "Tape orange is the ground of hero, casos and contacto; ink is the ground of Stack; board is only ever an object on the ground.",
-      "Zero border radius everywhere except the status dot and the browser scrollbar thumb.",
-      "Condensed uppercase display + proportional grotesque body + mono for label data only.",
-      "Sections meet at scalloped perforations (the seam), the upper color biting into the lower.",
-      "Sticky pinned ticket stack for casos on large screens with motion; a plain list otherwise.",
-      "All shipping covers and project stamps are provisional authored material, meant to be replaced by real screenshots."
+      "Cream is the floor; sections alternate cream, sand and ink, each a sheet laid over the previous one.",
+      "Rounded everywhere: pills for buttons, chips and nav; 22px cards; 30px sheet tops.",
+      "Sentence-case Bricolage Grotesque headings, Archivo body, JetBrains Mono only for data.",
+      "A colour portrait cut out over a terracotta arch anchors Sobre mí.",
+      "Pinned stack of equal-height case cards on large screens with motion; a plain list otherwise.",
+      "ProjectMark icons are provisional authored art, meant to be replaced by real screenshots."
     ],
     "rules": [
-      { "name": "The Committed Field Rule", "body": "Orange is a ground, not an accent. Sections are either orange, ink or board; do not sprinkle orange chips on a white page.", "section": "colors" },
-      { "name": "The Cold Blue Rule", "body": "Film blue appears only for state and links on board. If blue is the loudest thing on a screen, it is wrong.", "section": "colors" },
-      { "name": "The Ink-On-Tape Rule", "body": "Text on orange is ink, never white; white-on-orange fails contrast.", "section": "colors" },
-      { "name": "The Data-Only Mono Rule", "body": "B612 Mono carries measurements, codes, field labels and chips. Never prose, never headings.", "section": "typography" },
-      { "name": "The One Display Face Rule", "body": "Every heading is Big Shoulders uppercase; sizes come from the --step-* scale, not ad hoc.", "section": "typography" },
-      { "name": "The Paper On Bench Rule", "body": "A shadow only says \"this paper lies on the bench\": long, negative-spread, bottom-weighted. Never colored, never offset-block.", "section": "elevation" }
+      { "name": "The One Accent Rule", "body": "Terracotta is the only accent. Use olive for state; never add blue, purple or gradients.", "section": "colors" },
+      { "name": "The Strong-For-Text Rule", "body": "Plain accent never carries text. Text and controls use accent-strong on light grounds and accent-light on ink.", "section": "colors" },
+      { "name": "The Olive Is State Rule", "body": "Olive only says available or sent. It is never decoration.", "section": "colors" },
+      { "name": "The Mono-Is-Data Rule", "body": "JetBrains Mono carries numbers, dates, codes and technology chips. Never prose, never headings.", "section": "typography" },
+      { "name": "The Sentence-Case Rule", "body": "Headings are sentence case with tight negative tracking. No uppercase display, no condensed faces.", "section": "typography" },
+      { "name": "The Paper Rule", "body": "A shadow only says this sheet lies on top: long, soft, ink-tinted. Never coloured, never a hard offset.", "section": "elevation" }
     ],
     "dos": [
-      "Do put ink text on tape orange and board; invert (board on ink) for the Stack section.",
-      "Do keep every surface square and bounded by a 2-4px ink rule.",
-      "Do use Big Shoulders uppercase for every heading, mono only for data labels and chips.",
-      "Do end a section with the perforated seam coloring the section above into the one below (--seam set to the upper color).",
+      "Do keep cream as the floor and alternate sand and ink sheets that overlap with rounded top corners.",
+      "Do use accent-strong for any terracotta that carries text or acts as a control.",
+      "Do use Bricolage Grotesque in sentence case for headings and JetBrains Mono only for data and chips.",
       "Do gate hover effects behind (hover: hover) and (pointer: fine) and give every press scale(0.97) at 120ms.",
-      "Do keep content readable without WebGL and with reduced motion.",
-      "Do print status the way a label printer would: stepped line reveals, not toast or alert components."
+      "Do let sections drive the 3D window through slot attributes instead of hard-coding positions.",
+      "Do keep content readable without WebGL, without JavaScript and with reduced motion.",
+      "Do print form feedback as short log lines, not toasts or alerts."
     ],
     "donts": [
-      "Don't use dark-mode neon, glass cards, gradient text or rounded corners.",
-      "Don't use film blue as a background field or for headings.",
-      "Don't use offset hard shadows or colored glows; the only shadow is the soft paper-on-bench drop.",
-      "Don't put white or board text on tape orange.",
+      "Don't use dark-mode neon, glass cards, gradient text or a terminal aesthetic.",
+      "Don't bring back Despacho: tape-orange fields, condensed uppercase, zero radius, thick ink borders, barcodes.",
+      "Don't add a second accent colour or use olive as decoration.",
+      "Don't use hard offset shadows or coloured glows.",
       "Don't set prose or headings in the mono face.",
-      "Don't treat the current provisional ProjectMark stamps and covers as final art."
+      "Don't treat the provisional ProjectMark icons and covers as final art."
     ]
   }
 }

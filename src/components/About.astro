@@ -4,7 +4,7 @@ import portrait from '../assets/img/luis-recorte.webp';
 import { profile } from '../data/profile';
 
 const statement = 'Interfaces dinámicas, eficientes y pensadas para quien las usa.'.split(' ');
-const facts = ['Ing. de Sistemas', 'UCV 2021 – 2025', profile.city];
+const facts = ['Ing. de Sistemas', 'UCV 2021 – 2025', profile.city, 'Inglés avanzado'];
 ---
 
 <section class="about sheet" id="sobre-mi">
@@ -43,7 +43,7 @@ const facts = ['Ing. de Sistemas', 'UCV 2021 – 2025', profile.city];
             </p>
           ))
         }
-        <ul class="about__facts" data-reveal style="--i:4" aria-label="Datos rápidos">
+        <ul class="about__facts" data-reveal style={`--i:${profile.about.length + 1}`} aria-label="Datos rápidos">
           {facts.map((f) => <li class="chip">{f}</li>)}
         </ul>
       </div>
