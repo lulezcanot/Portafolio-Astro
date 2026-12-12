@@ -11,7 +11,7 @@ test.describe('portafolio', () => {
 
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1, name: 'Luis Lezcano Tirado' })).toBeVisible();
-    await expect(page.getByText('Programador Full Stack Jr').first()).toBeVisible();
+    await expect(page.getByText('Programador Full Stack').first()).toBeVisible();
     await expect(page.getByText('Abierto a oportunidades')).toBeVisible();
     expect(errors).toEqual([]);
   });

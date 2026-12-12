@@ -3,7 +3,7 @@ mark: cart
 title: Tiendas VTEX IO
 order: 1
 year: 2025 – hoy
-role: Practicante Frontend, luego Programador Full Stack Jr
+role: Practicante Frontend, luego Programador Full Stack
 context: Consultora Transformación Digital S.A.C.
 summary: Tiendas VTEX IO en producción para marcas de rubros muy distintos, de alimentos y mascotas a hogar, nutrición deportiva, motos, fitness, retail de viaje y B2B.
 stack: [VTEX IO, React, TypeScript, Node.js, GraphQL, NestJS]
@@ -14,7 +14,7 @@ contents:
 note: Trabajo para clientes de la consultora. Por confidencialidad no nombro las marcas y no hay repositorio público.
 ---
 
-Mi trabajo del día a día. Empecé en febrero de 2025 como practicante Frontend y desde diciembre de 2025 soy Programador Full Stack Junior. Trabajo sobre tiendas que ya están en producción, así que cada cambio tiene que ser estable y escalable además de verse bien.
+Mi trabajo del día a día. Empecé en febrero de 2025 como practicante Frontend y desde diciembre de 2025 soy Programador Full Stack. Trabajo sobre tiendas que ya están en producción, así que cada cambio tiene que ser estable y escalable además de verse bien.
 
 Cada rubro pide algo distinto: no vende igual una marca de alimentos que una tienda de mascotas, una de acabados para el hogar o una de repuestos de moto. Por eso buena parte de mi trabajo es construir piezas a la medida de cada negocio sobre el Store Framework.
 

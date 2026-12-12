@@ -4,7 +4,7 @@
 export const profile = {
   name: 'Luis Lezcano Tirado',
   nameLines: ['Luis Lezcano', 'Tirado'],
-  role: 'Programador Full Stack Jr',
+  role: 'Programador Full Stack',
   roleDetail: 'VTEX IO + React',
   city: 'Trujillo, Perú',
   timezone: 'America/Lima',
@@ -15,7 +15,7 @@ export const profile = {
     'Ingeniero de Sistemas egresado de la Universidad César Vallejo. Desarrollo y personalizo tiendas online sobre VTEX IO con React, TypeScript y Node.js: componentes del Store Framework, integraciones con APIs REST y GraphQL, y mejoras en tiendas que ya están en producción. Quiero seguir creciendo en Front End: interfaces dinámicas, eficientes y pensadas para quien las usa.',
   about: [
     'Soy Luis, de Trujillo. Estudié Ingeniería de Sistemas y me quedé con lo que más disfrutaba: la programación web.',
-    'Desde febrero de 2025 trabajo en Consultora Transformación Digital, primero como practicante Frontend y desde diciembre como Programador Full Stack Junior. Desarrollo componentes del Store Framework de VTEX IO con React y TypeScript, conecto servicios con APIs REST y GraphQL, y resuelvo incidencias en tiendas que ya están en producción.',
+    'Desde febrero de 2025 trabajo en Consultora Transformación Digital, primero como practicante Frontend y desde diciembre como Programador Full Stack. Desarrollo componentes del Store Framework de VTEX IO con React y TypeScript, conecto servicios con APIs REST y GraphQL, y resuelvo incidencias en tiendas que ya están en producción.',
     'En mis ratos libres hago webs para negocios de Trujillo: la de la Pizzería San Remo, con un configurador para armar tu pizza, y la de Savia Lounge.',
     'Fuera del código: gimnasio, música y básquet.',
   ],
@@ -40,7 +40,7 @@ export type Experience = {
 export const experience: Experience[] = [
   {
     company: 'Consultora Transformación Digital S.A.C.',
-    role: 'Programador Full Stack Junior',
+    role: 'Programador Full Stack',
     from: 'Dic 2025',
     to: 'Actualidad',
     points: [
@@ -80,7 +80,7 @@ export const timeline = [
   { year: '2023', text: 'Route66 (Big Data) y MediScan (redes neuronales): proyectos de la universidad.' },
   { year: '2024', text: 'Empieza con React y arma sus primeros proyectos en GitHub.' },
   { year: '2025', text: 'Egresa de Ingeniería de Sistemas. En febrero entra a Consultora Transformación Digital como practicante Frontend.' },
-  { year: 'Dic 2025', text: 'Pasa a Programador Full Stack Junior: tiendas VTEX IO + React.' },
+  { year: 'Dic 2025', text: 'Pasa a Programador Full Stack: tiendas VTEX IO + React.' },
   { year: 'Oct 2026', text: 'En sus ratos libres, sin dejar la consultora, empieza a hacer webs freelance: Pizzería San Remo y Savia Lounge.' },
 ] as const;
 

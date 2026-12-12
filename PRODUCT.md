@@ -12,7 +12,7 @@ Astro 7 (sitio estático), Tailwind v4, Three.js en TypeScript vanilla, GSAP + L
 
 ## Users
 
-Dos audiencias por igual: (1) reclutadores y tech leads de empresas en Perú o remoto que evalúan a un candidato Front End / Full Stack junior; (2) clientes freelance (negocios o equipos) que buscan quien construya una tienda VTEX IO o una web. Llegan desde LinkedIn, un CV o un enlace directo, deciden en segundos si vale la pena escribirle.
+Dos audiencias por igual: (1) reclutadores y tech leads de empresas en Perú o remoto que evalúan a un candidato Front End / Full Stack; (2) clientes freelance (negocios o equipos) que buscan quien construya una tienda VTEX IO o una web. Llegan desde LinkedIn, un CV o un enlace directo, deciden en segundos si vale la pena escribirle.
 
 ## Product Purpose
 
@@ -24,7 +24,7 @@ Un desarrollador Front End joven que ya trabaja en producción en e-commerce VTE
 
 ## Operating Context
 
-Luis es Programador Full Stack Junior en Consultora Transformación Digital S.A.C. (practicante Frontend feb 2025 – dic 2025; Full Stack Junior desde dic 2025). Desarrolla componentes del Store Framework de VTEX IO con React, TypeScript y Node.js, integra APIs REST y GraphQL y resuelve incidencias de checkout y servicios, bajo Scrum. Desde octubre de 2026 hace webs freelance en sus ratos libres, en paralelo a la consultora (sigue en TD). El sitio se actualiza a mano: los datos viven en un solo archivo y una colección de contenido.
+Luis es Programador Full Stack en Consultora Transformación Digital S.A.C. (practicante Frontend feb 2025 – dic 2025; Full Stack desde dic 2025). Desarrolla componentes del Store Framework de VTEX IO con React, TypeScript y Node.js, integra APIs REST y GraphQL y resuelve incidencias de checkout y servicios, bajo Scrum. Desde octubre de 2026 hace webs freelance en sus ratos libres, en paralelo a la consultora (sigue en TD). El sitio se actualiza a mano: los datos viven en un solo archivo y una colección de contenido.
 
 ## Capabilities and Constraints
 

@@ -428,7 +428,7 @@ function drawScreenContent(ctx: Ctx, name: ScreenName, data?: CaseData) {
     const z = fit(ctx, line1, 600, 800, 104, 60, -0.045);
     put(ctx, line1, 44, 290, { font: display(800, z), color: C.ink, ls: -0.045 * z });
     put(ctx, 'Tirado', 44, 290 + z * 0.98, { font: display(800, z), color: C.ink, ls: -0.045 * z });
-    put(ctx, 'Programador Full Stack Jr · VTEX IO + React', 46, 432, { font: display(600, 26), color: C.inkSoft, ls: -0.5 });
+    put(ctx, 'Programador Full Stack · VTEX IO + React', 46, 432, { font: display(600, 26), color: C.inkSoft, ls: -0.5 });
     pill(ctx, 'Ver casos', 44, 470, { h: 60, px: 34, fill: C.accentStrong, color: C.surface, font: display(700, 24) });
     pill(ctx, 'Escríbeme', 230, 470, { h: 60, px: 30, stroke: 'rgba(29,26,22,0.35)', color: C.ink, font: display(700, 24) });
     rrect(ctx, 44, 552, 348, 44, 22);
