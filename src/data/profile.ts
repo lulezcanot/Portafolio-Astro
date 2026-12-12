@@ -14,9 +14,9 @@ export const profile = {
   summary:
     'Ingeniero de Sistemas egresado de la Universidad César Vallejo. Desarrollo y personalizo tiendas online sobre VTEX IO con React, TypeScript y Node.js: componentes del Store Framework, integraciones con APIs REST y GraphQL, y mejoras en tiendas que ya están en producción. Quiero seguir creciendo en Front End: interfaces dinámicas, eficientes y pensadas para quien las usa.',
   about: [
-    'Soy Luis, de Trujillo. Estudié Ingeniería de Sistemas y me quedé con lo que más disfrutaba: la programación web.',
-    'Desde febrero de 2025 trabajo en Consultora Transformación Digital, primero como practicante Frontend y desde diciembre como Programador Full Stack. Desarrollo componentes del Store Framework de VTEX IO con React y TypeScript, conecto servicios con APIs REST y GraphQL, y resuelvo incidencias en tiendas que ya están en producción.',
-    'En mis ratos libres hago webs para negocios de Trujillo: la de la Pizzería San Remo, con un configurador para armar tu pizza, y la de Savia Lounge.',
+    'Ingeniero de Sistemas enfocado en e-commerce: construyo, optimizo y mantengo tiendas.',
+    'Mi fuerte es el ecosistema VTEX IO: desarrollo y personalizo componentes del Store Framework con React y JavaScript, optimizo funcionalidades e implemento mejoras en tiendas online en producción. Integro servicios con APIs REST y consultas GraphQL, desarrollo con Node.js y gestiono el código con Git.',
+    'Analizo y resuelvo incidencias técnicas y optimizo aplicaciones. Me definen el pensamiento analítico, la resolución de problemas, el aprendizaje continuo y el cuidado por la calidad del software.',
     'Fuera del código: gimnasio, música y básquet.',
   ],
   links: {
