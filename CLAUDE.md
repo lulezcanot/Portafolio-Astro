@@ -20,7 +20,7 @@ node tests/shoot.mjs [url]  # capturas por sección en .impeccable/review/ (no e
 node tests/fullpage.mjs     # captura de página completa desktop/mobile en .impeccable/review/
 ```
 
-Playwright reutiliza el servidor en :4321 si ya está corriendo; si no, levanta `npm run dev` con `PUBLIC_WEB3FORMS_KEY=clave-de-prueba`. Chromium se lanza con SwiftShader (`--use-angle=swiftshader`) para que WebGL funcione sin GPU: el test de la escena espera `html[data-scene="ready"]`. Los tests del formulario interceptan `https://api.web3forms.com/**`, nunca envían de verdad.
+Playwright reutiliza el servidor en :4321 si ya está corriendo; si no, levanta `npm run dev` con `PUBLIC_WEB3FORMS_KEY=clave-de-prueba`. Como `.env` tiene la clave real, **detén el dev server (`astro dev stop`) antes de `npm test`**: si no, el test que comprueba `access_key === 'clave-de-prueba'` falla. Chromium se lanza con SwiftShader (`--use-angle=swiftshader`) para que WebGL funcione sin GPU: el test de la escena espera `html[data-scene="ready"]`. Los tests del formulario interceptan `https://api.web3forms.com/**`, nunca envían de verdad.
 
 ## Arquitectura
 
