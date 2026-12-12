@@ -45,7 +45,7 @@ El sitio no debe verse como "plantilla de portafolio dev" (fondo oscuro con neó
 - CV actualizado: `CV_Lezcano Tirado Luis.pdf` (en la raíz del repo, copiado a `public/cv-luis-lezcano-tirado.pdf`), con foto.
 - Freelance 2026: Pizzería San Remo (Astro + TypeScript; configurador "Arma tu pizza", carrito y pedido por WhatsApp; https://san-remo-two.vercel.app/) y Savia Lounge (lounge de belleza; Astro + Tailwind + GSAP + Lenis; recorrido del local con scroll y reservas por WhatsApp; https://savialounge.vercel.app/).
 - Repos públicos en GitHub (lulezcanot): VtexBootcamp-Nextjs (Next.js, Clerk, Prisma, MongoDB, Recharts), React-2FA-Auth / Vtex-Foulder (React, Express, MongoDB, Passport, JWT, TOTP), Route66-BigData, React (15 mini proyectos, incluido uno con Spline 3D), PruebaTecnica-Td (galería de imágenes en React).
-- Proyectos académicos 2023: Route66 (Data Mart, ETL, cubo OLAP sobre ~1M registros, Power BI, Azure) y MediScan (app Flutter con redes neuronales para IMC; TensorFlow, Firebase, GCP).
+- Proyectos académicos 2024: Route66 (Data Mart, ETL, cubo OLAP sobre ~1M registros, Power BI, Azure) y MediScan (app Flutter con redes neuronales para IMC; TensorFlow, Firebase, GCP).
 - No existen testimonios, métricas ni capturas de los proyectos: no fabricarlos. Las portadas serán material autoral etiquetado como reemplazable.
 
 ## Product Principles

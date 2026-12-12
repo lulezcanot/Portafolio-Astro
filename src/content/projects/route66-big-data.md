@@ -2,7 +2,7 @@
 mark: chart
 title: Route66 Big Data
 order: 5
-year: '2023'
+year: '2024'
 role: Equipo universitario
 context: Universidad César Vallejo
 summary: Data Mart con ETL y cubo OLAP sobre más de un millón de registros de una empresa de lavado de autos. Visualización con Power BI y despliegue en Azure.
@@ -31,3 +31,4 @@ Proyecto en equipo del curso Business Intelligence and Big Data. El objetivo era
 - ETL en SSIS: un paso de limpieza y un flujo por cada dimensión y por la tabla de hechos.
 - Cubo OLAP multidimensional en SSAS con dos medidas: monto y número de reservas.
 - Tableros en Power BI conectados al cubo a través de Analysis Services.
+- Despliegue de la solución en Microsoft Azure.

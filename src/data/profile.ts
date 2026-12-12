@@ -77,8 +77,7 @@ export const experience: Experience[] = [
 export const timeline = [
   { year: '2003', text: 'Nace en Trujillo, Perú.' },
   { year: '2021', text: 'Empieza Ingeniería de Sistemas en la Universidad César Vallejo.' },
-  { year: '2023', text: 'Route66 (Big Data) y MediScan (redes neuronales): proyectos de la universidad.' },
-  { year: '2024', text: 'Empieza con React y arma sus primeros proyectos en GitHub.' },
+  { year: '2024', text: 'Route66 (Big Data) y MediScan (redes neuronales), proyectos de la universidad. Empieza con React y arma sus primeros proyectos en GitHub.' },
   { year: '2025', text: 'Egresa de Ingeniería de Sistemas. En febrero entra a Consultora Transformación Digital como practicante Frontend.' },
   { year: 'Dic 2025', text: 'Pasa a Programador Full Stack: tiendas VTEX IO + React.' },
   { year: 'Oct 2026', text: 'En sus ratos libres, sin dejar la consultora, empieza a hacer webs freelance: Pizzería San Remo y Savia Lounge.' },

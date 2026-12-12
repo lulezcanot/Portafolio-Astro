@@ -2,7 +2,7 @@
 mark: neural
 title: MediScan
 order: 6
-year: '2023'
+year: '2024'
 role: Equipo universitario
 context: Universidad César Vallejo
 summary: Aplicación móvil para nutricionistas que registra pacientes y, con una red neuronal, clasifica su estado de peso. Hecha en equipo con Flutter, Firebase y un modelo entrenado en Python.
